@@ -1,0 +1,21 @@
+@layer components {
+  /* Dropdown panel: fades up on hover, keyboard focus or a click (data-open); visibility waits for the fade out. */
+  .nav-panel {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease,
+      visibility 0s linear 0.18s;
+  }
+
+  .nav-item:hover > .nav-panel,
+  .nav-item:has(:focus-visible) > .nav-panel,
+  .nav-item[data-open] > .nav-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+}

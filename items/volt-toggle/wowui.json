@@ -1,0 +1,37 @@
+{
+  "title": "Volt Toggle",
+  "slug": "volt-toggle",
+  "type": "component",
+  "category": "selection-toggles",
+  "tags": ["animated", "interactive", "sound", "customisable"],
+  "tier": "free",
+  "description": "A switch with weight. The thumb rides a spring, can be dragged or flicked, rebounds off the ends with a knock, throws sparks when pressed and lights a small lamp when on. The outline dents where you press it. Real switch role, full keyboard use and soft Web Audio clicks.",
+  "main": "volt-toggle.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": ["volt-kit"],
+  "dependencies": {},
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "VoltToggle",
+    "usageProps": "onCheckedChange={(checked) => console.log(checked)}",
+    "controls": [
+      { "prop": "label", "label": "Label (for screen readers)", "group": "Content", "type": "text", "maxLength": 40, "default": "Night mode", "usageProp": "aria-label" },
+      { "prop": "defaultChecked", "label": "Starts on", "group": "Content", "type": "boolean", "default": false },
+      { "prop": "size", "label": "Size", "group": "Shape", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+      { "prop": "accent", "label": "Accent", "group": "Colour", "type": "color", "default": "#3fa9ff" },
+      { "prop": "stiffness", "label": "Spring period (ms)", "group": "Behaviour", "type": "number", "min": 120, "max": 900, "step": 20, "default": 300 },
+      { "prop": "bounce", "label": "Rebound off the ends", "group": "Behaviour", "type": "number", "min": 0, "max": 0.8, "step": 0.05, "default": 0.4 },
+      { "prop": "effects", "label": "Sparks and soft outline", "group": "Behaviour", "type": "boolean", "default": true },
+      { "prop": "sound", "label": "Sound", "group": "Sound", "type": "boolean", "default": true },
+      { "prop": "volume", "label": "Volume", "group": "Sound", "type": "number", "min": 0, "max": 1, "step": 0.05, "default": 0.3 }
+    ]
+  },
+  "agent": {
+    "family": "volt-kit",
+    "look": [
+      "dark"
+    ],
+    "notes": "Part of the volt-kit family (43 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

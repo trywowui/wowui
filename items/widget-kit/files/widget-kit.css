@@ -1,0 +1,56 @@
+@import "./widget-kit-antd.css";
+@import "./widget-kit-motion.css";
+
+/* Widget kit tokens. Plain CSS, so it works in any project with or without Tailwind.
+   Light values sit on :root and on any .light element, dark values on any .dark element: WidgetProvider puts
+   one of the two classes on its wrapper, so widgets follow it with no edits to your global CSS. */
+:root,
+.light {
+  --wui-page: #f2f2f7;
+  --wui-surface: #ffffff;
+  --wui-ring: rgb(0 0 0 / 0.06);
+  --wui-blue: #007aff;
+  --wui-green: #34c759;
+  --wui-red: #ff3b30;
+  --wui-orange: #ff9500;
+  --wui-yellow: #ffcc00;
+  --wui-purple: #af52de;
+  --wui-pink: #ff2d55;
+  --wui-teal: #30b0c7;
+  --wui-indigo: #5856d6;
+  --wui-mint: #00c7be;
+  /* Text in these hues reads too light on white, so light mode deepens it; fills keep the vivid colour */
+  --wui-orange-text: #c97500;
+  --wui-yellow-text: #a88600;
+  --wui-green-text: #299f47;
+  --wui-teal-text: #2997ab;
+  --wui-mint-text: #009b94;
+}
+.dark {
+  --wui-page: #000;
+  --wui-surface: #1c1c1e;
+  --wui-ring: rgb(255 255 255 / 0.07);
+  --wui-blue: #0a84ff;
+  --wui-green: #30d158;
+  --wui-red: #ff453a;
+  --wui-orange: #ff9f0a;
+  --wui-yellow: #ffd60a;
+  --wui-purple: #bf5af2;
+  --wui-pink: #ff375f;
+  --wui-teal: #40c8e0;
+  --wui-indigo: #5e5ce6;
+  --wui-mint: #63e6e2;
+  --wui-orange-text: #ff9f0a;
+  --wui-yellow-text: #ffd60a;
+  --wui-green-text: #30d158;
+  --wui-teal-text: #40c8e0;
+  --wui-mint-text: #63e6e2;
+}
+
+/* Selected cell outline: deepens whatever fill sits under it */
+.wui-ring-sel {
+  --tw-ring-color: rgb(0 0 0 / 0.28);
+}
+.dark .wui-ring-sel {
+  --tw-ring-color: rgb(255 255 255 / 0.55);
+}

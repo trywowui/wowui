@@ -1,0 +1,102 @@
+/* Tones of every colour, worked out from the bases in chart-kit.css: 50 to 400 fade into the card, 600 to 900 lean
+   towards the text colour (deeper in light mode, brighter in dark mode). Declared on every theme element and card, so
+   an override of a base colour anywhere reaches its tones. */
+:root,
+.light,
+.dark,
+[data-wui-chart] {
+  --wui-chart-1-50: color-mix(in oklab, var(--wui-chart-1) 10%, var(--wui-chart-surface));
+  --wui-chart-1-100: color-mix(in oklab, var(--wui-chart-1) 22%, var(--wui-chart-surface));
+  --wui-chart-1-200: color-mix(in oklab, var(--wui-chart-1) 38%, var(--wui-chart-surface));
+  --wui-chart-1-300: color-mix(in oklab, var(--wui-chart-1) 58%, var(--wui-chart-surface));
+  --wui-chart-1-400: color-mix(in oklab, var(--wui-chart-1) 78%, var(--wui-chart-surface));
+  --wui-chart-1-600: color-mix(in oklab, var(--wui-chart-1) 86%, var(--wui-chart-text));
+  --wui-chart-1-700: color-mix(in oklab, var(--wui-chart-1) 72%, var(--wui-chart-text));
+  --wui-chart-1-800: color-mix(in oklab, var(--wui-chart-1) 58%, var(--wui-chart-text));
+  --wui-chart-1-900: color-mix(in oklab, var(--wui-chart-1) 44%, var(--wui-chart-text));
+  --wui-chart-2-50: color-mix(in oklab, var(--wui-chart-2) 10%, var(--wui-chart-surface));
+  --wui-chart-2-100: color-mix(in oklab, var(--wui-chart-2) 22%, var(--wui-chart-surface));
+  --wui-chart-2-200: color-mix(in oklab, var(--wui-chart-2) 38%, var(--wui-chart-surface));
+  --wui-chart-2-300: color-mix(in oklab, var(--wui-chart-2) 58%, var(--wui-chart-surface));
+  --wui-chart-2-400: color-mix(in oklab, var(--wui-chart-2) 78%, var(--wui-chart-surface));
+  --wui-chart-2-600: color-mix(in oklab, var(--wui-chart-2) 86%, var(--wui-chart-text));
+  --wui-chart-2-700: color-mix(in oklab, var(--wui-chart-2) 72%, var(--wui-chart-text));
+  --wui-chart-2-800: color-mix(in oklab, var(--wui-chart-2) 58%, var(--wui-chart-text));
+  --wui-chart-2-900: color-mix(in oklab, var(--wui-chart-2) 44%, var(--wui-chart-text));
+  --wui-chart-3-50: color-mix(in oklab, var(--wui-chart-3) 10%, var(--wui-chart-surface));
+  --wui-chart-3-100: color-mix(in oklab, var(--wui-chart-3) 22%, var(--wui-chart-surface));
+  --wui-chart-3-200: color-mix(in oklab, var(--wui-chart-3) 38%, var(--wui-chart-surface));
+  --wui-chart-3-300: color-mix(in oklab, var(--wui-chart-3) 58%, var(--wui-chart-surface));
+  --wui-chart-3-400: color-mix(in oklab, var(--wui-chart-3) 78%, var(--wui-chart-surface));
+  --wui-chart-3-600: color-mix(in oklab, var(--wui-chart-3) 86%, var(--wui-chart-text));
+  --wui-chart-3-700: color-mix(in oklab, var(--wui-chart-3) 72%, var(--wui-chart-text));
+  --wui-chart-3-800: color-mix(in oklab, var(--wui-chart-3) 58%, var(--wui-chart-text));
+  --wui-chart-3-900: color-mix(in oklab, var(--wui-chart-3) 44%, var(--wui-chart-text));
+  --wui-chart-4-50: color-mix(in oklab, var(--wui-chart-4) 10%, var(--wui-chart-surface));
+  --wui-chart-4-100: color-mix(in oklab, var(--wui-chart-4) 22%, var(--wui-chart-surface));
+  --wui-chart-4-200: color-mix(in oklab, var(--wui-chart-4) 38%, var(--wui-chart-surface));
+  --wui-chart-4-300: color-mix(in oklab, var(--wui-chart-4) 58%, var(--wui-chart-surface));
+  --wui-chart-4-400: color-mix(in oklab, var(--wui-chart-4) 78%, var(--wui-chart-surface));
+  --wui-chart-4-600: color-mix(in oklab, var(--wui-chart-4) 86%, var(--wui-chart-text));
+  --wui-chart-4-700: color-mix(in oklab, var(--wui-chart-4) 72%, var(--wui-chart-text));
+  --wui-chart-4-800: color-mix(in oklab, var(--wui-chart-4) 58%, var(--wui-chart-text));
+  --wui-chart-4-900: color-mix(in oklab, var(--wui-chart-4) 44%, var(--wui-chart-text));
+  --wui-chart-5-50: color-mix(in oklab, var(--wui-chart-5) 10%, var(--wui-chart-surface));
+  --wui-chart-5-100: color-mix(in oklab, var(--wui-chart-5) 22%, var(--wui-chart-surface));
+  --wui-chart-5-200: color-mix(in oklab, var(--wui-chart-5) 38%, var(--wui-chart-surface));
+  --wui-chart-5-300: color-mix(in oklab, var(--wui-chart-5) 58%, var(--wui-chart-surface));
+  --wui-chart-5-400: color-mix(in oklab, var(--wui-chart-5) 78%, var(--wui-chart-surface));
+  --wui-chart-5-600: color-mix(in oklab, var(--wui-chart-5) 86%, var(--wui-chart-text));
+  --wui-chart-5-700: color-mix(in oklab, var(--wui-chart-5) 72%, var(--wui-chart-text));
+  --wui-chart-5-800: color-mix(in oklab, var(--wui-chart-5) 58%, var(--wui-chart-text));
+  --wui-chart-5-900: color-mix(in oklab, var(--wui-chart-5) 44%, var(--wui-chart-text));
+  --wui-chart-6-50: color-mix(in oklab, var(--wui-chart-6) 10%, var(--wui-chart-surface));
+  --wui-chart-6-100: color-mix(in oklab, var(--wui-chart-6) 22%, var(--wui-chart-surface));
+  --wui-chart-6-200: color-mix(in oklab, var(--wui-chart-6) 38%, var(--wui-chart-surface));
+  --wui-chart-6-300: color-mix(in oklab, var(--wui-chart-6) 58%, var(--wui-chart-surface));
+  --wui-chart-6-400: color-mix(in oklab, var(--wui-chart-6) 78%, var(--wui-chart-surface));
+  --wui-chart-6-600: color-mix(in oklab, var(--wui-chart-6) 86%, var(--wui-chart-text));
+  --wui-chart-6-700: color-mix(in oklab, var(--wui-chart-6) 72%, var(--wui-chart-text));
+  --wui-chart-6-800: color-mix(in oklab, var(--wui-chart-6) 58%, var(--wui-chart-text));
+  --wui-chart-6-900: color-mix(in oklab, var(--wui-chart-6) 44%, var(--wui-chart-text));
+  --wui-chart-7-50: color-mix(in oklab, var(--wui-chart-7) 10%, var(--wui-chart-surface));
+  --wui-chart-7-100: color-mix(in oklab, var(--wui-chart-7) 22%, var(--wui-chart-surface));
+  --wui-chart-7-200: color-mix(in oklab, var(--wui-chart-7) 38%, var(--wui-chart-surface));
+  --wui-chart-7-300: color-mix(in oklab, var(--wui-chart-7) 58%, var(--wui-chart-surface));
+  --wui-chart-7-400: color-mix(in oklab, var(--wui-chart-7) 78%, var(--wui-chart-surface));
+  --wui-chart-7-600: color-mix(in oklab, var(--wui-chart-7) 86%, var(--wui-chart-text));
+  --wui-chart-7-700: color-mix(in oklab, var(--wui-chart-7) 72%, var(--wui-chart-text));
+  --wui-chart-7-800: color-mix(in oklab, var(--wui-chart-7) 58%, var(--wui-chart-text));
+  --wui-chart-7-900: color-mix(in oklab, var(--wui-chart-7) 44%, var(--wui-chart-text));
+  --wui-chart-8-50: color-mix(in oklab, var(--wui-chart-8) 10%, var(--wui-chart-surface));
+  --wui-chart-8-100: color-mix(in oklab, var(--wui-chart-8) 22%, var(--wui-chart-surface));
+  --wui-chart-8-200: color-mix(in oklab, var(--wui-chart-8) 38%, var(--wui-chart-surface));
+  --wui-chart-8-300: color-mix(in oklab, var(--wui-chart-8) 58%, var(--wui-chart-surface));
+  --wui-chart-8-400: color-mix(in oklab, var(--wui-chart-8) 78%, var(--wui-chart-surface));
+  --wui-chart-8-600: color-mix(in oklab, var(--wui-chart-8) 86%, var(--wui-chart-text));
+  --wui-chart-8-700: color-mix(in oklab, var(--wui-chart-8) 72%, var(--wui-chart-text));
+  --wui-chart-8-800: color-mix(in oklab, var(--wui-chart-8) 58%, var(--wui-chart-text));
+  --wui-chart-8-900: color-mix(in oklab, var(--wui-chart-8) 44%, var(--wui-chart-text));
+  --wui-chart-up-50: color-mix(in oklab, var(--wui-chart-up) 10%, var(--wui-chart-surface));
+  --wui-chart-up-100: color-mix(in oklab, var(--wui-chart-up) 22%, var(--wui-chart-surface));
+  --wui-chart-up-200: color-mix(in oklab, var(--wui-chart-up) 38%, var(--wui-chart-surface));
+  --wui-chart-up-300: color-mix(in oklab, var(--wui-chart-up) 58%, var(--wui-chart-surface));
+  --wui-chart-up-400: color-mix(in oklab, var(--wui-chart-up) 78%, var(--wui-chart-surface));
+  --wui-chart-up-600: color-mix(in oklab, var(--wui-chart-up) 86%, var(--wui-chart-text));
+  --wui-chart-up-700: color-mix(in oklab, var(--wui-chart-up) 72%, var(--wui-chart-text));
+  --wui-chart-up-800: color-mix(in oklab, var(--wui-chart-up) 58%, var(--wui-chart-text));
+  --wui-chart-up-900: color-mix(in oklab, var(--wui-chart-up) 44%, var(--wui-chart-text));
+  --wui-chart-down-50: color-mix(in oklab, var(--wui-chart-down) 10%, var(--wui-chart-surface));
+  --wui-chart-down-100: color-mix(in oklab, var(--wui-chart-down) 22%, var(--wui-chart-surface));
+  --wui-chart-down-200: color-mix(in oklab, var(--wui-chart-down) 38%, var(--wui-chart-surface));
+  --wui-chart-down-300: color-mix(in oklab, var(--wui-chart-down) 58%, var(--wui-chart-surface));
+  --wui-chart-down-400: color-mix(in oklab, var(--wui-chart-down) 78%, var(--wui-chart-surface));
+  --wui-chart-down-600: color-mix(in oklab, var(--wui-chart-down) 86%, var(--wui-chart-text));
+  --wui-chart-down-700: color-mix(in oklab, var(--wui-chart-down) 72%, var(--wui-chart-text));
+  --wui-chart-down-800: color-mix(in oklab, var(--wui-chart-down) 58%, var(--wui-chart-text));
+  --wui-chart-down-900: color-mix(in oklab, var(--wui-chart-down) 44%, var(--wui-chart-text));
+  --wui-chart-shadow-control: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px var(--wui-chart-ring);
+  --wui-chart-shadow-popover: 0 0 0 1px var(--wui-chart-ring), 0 2px 4px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.08);
+  --wui-chart-shadow-tooltip: inset 0 2px 8px var(--wui-chart-tooltip-glow), 0 0 0 1px var(--wui-chart-tooltip-edge),
+    0 2px 4px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.08);
+}

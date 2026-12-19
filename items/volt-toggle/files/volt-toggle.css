@@ -1,0 +1,87 @@
+/* Only what classes cannot say cleanly. Plain CSS, works with or without Tailwind. */
+/* Accent light pooling behind the lamp, filling the track up to the thumb */
+.volt-toggle-fill {
+  background: radial-gradient(
+    circle at var(--volt-toggle-lamp-x) 50%,
+    color-mix(in srgb, var(--volt-toggle-accent) 10%, transparent),
+    color-mix(in srgb, var(--volt-toggle-accent) 4.5%, transparent)
+      calc(var(--volt-toggle-lamp-x) * 0.9),
+    transparent calc(var(--volt-toggle-lamp-x) * 2.3)
+  );
+}
+/* Lit lamp: its glow, and a flicker as it catches */
+.volt-toggle-lamp[data-on="true"] {
+  box-shadow:
+    0 0 calc(7px * var(--volt-toggle-s))
+      color-mix(in srgb, var(--volt-toggle-accent) 75%, transparent),
+    0 0 calc(18px * var(--volt-toggle-s))
+      color-mix(in srgb, var(--volt-toggle-accent) 35%, transparent);
+  animation: volt-toggle-catch 0.44s linear;
+}
+@keyframes volt-toggle-catch {
+  0% {
+    opacity: 0.1;
+  }
+  10% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.15;
+  }
+  31% {
+    opacity: 0.9;
+  }
+  39% {
+    opacity: 0.3;
+  }
+  54%,
+  100% {
+    opacity: 1;
+  }
+}
+/* A 1px ring: the padding box minus the content box */
+.volt-toggle-ring {
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* Lit glow rising from the bottom edge, eased by hand over eleven stops */
+.volt-toggle-glow {
+  background: radial-gradient(
+    74% 32% at 50% 100%,
+    var(--volt-glow) 0%,
+    color-mix(in srgb, var(--volt-glow) 95.6%, transparent) 10%,
+    color-mix(in srgb, var(--volt-glow) 83.5%, transparent) 20%,
+    color-mix(in srgb, var(--volt-glow) 66.7%, transparent) 30%,
+    color-mix(in srgb, var(--volt-glow) 48.7%, transparent) 40%,
+    color-mix(in srgb, var(--volt-glow) 32.5%, transparent) 50%,
+    color-mix(in srgb, var(--volt-glow) 19.8%, transparent) 60%,
+    color-mix(in srgb, var(--volt-glow) 11%, transparent) 70%,
+    color-mix(in srgb, var(--volt-glow) 5.6%, transparent) 80%,
+    color-mix(in srgb, var(--volt-glow) 2.2%, transparent) 90%,
+    transparent 100%
+  );
+}
+/* Accent catch light on the left half of the lit key's edge */
+.volt-toggle-catch {
+  background: linear-gradient(
+      to bottom,
+      transparent 14%,
+      color-mix(in srgb, var(--volt-toggle-accent) 30%, transparent) 50%,
+      transparent 86%
+    )
+    left / 50% 100% no-repeat;
+}
+/* Edge light that follows the pointer over the key */
+.volt-toggle-pointer {
+  background: radial-gradient(
+    circle calc(var(--volt-toggle-size) * 0.5) at var(--volt-toggle-mx, 50%)
+      var(--volt-toggle-my, 50%),
+    color-mix(in srgb, #fff 22%, transparent),
+    transparent 100%
+  );
+}

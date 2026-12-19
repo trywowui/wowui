@@ -1,0 +1,20 @@
+{
+  "title": "Widget kit",
+  "slug": "widget-kit",
+  "type": "kit",
+  "tier": "free",
+  "description": "Shared code for every WowUI dashboard widget: the widget shell with its entrance, hover lift and glow, rolling numbers, illustrated faces, the themed UI parts (button, tooltip, segmented control, progress, charts and more) and WidgetProvider, which sets the light and dark tokens. Installed once to components/wowui/widget-kit and imported by each widget with a relative path.",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "dependencies": {
+    "antd": "6.6.6",
+    "@ant-design/cssinjs": "2.1.2",
+    "motion": "12.43.0",
+    "@number-flow/react": "0.5.14",
+    "recharts": "3.10.1",
+    "@fluentui/react-icons": "2.0.341",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.6.0",
+    "class-variance-authority": "0.7.1"
+  }
+}

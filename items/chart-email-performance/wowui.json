@@ -1,0 +1,62 @@
+{
+  "title": "Email Performance",
+  "slug": "chart-email-performance",
+  "type": "chart",
+  "category": "combo",
+  "tags": ["marketing", "analytics", "animated", "interactive", "light-dark", "customisable"],
+  "tier": "free",
+  "description": "A month of email campaign figures in tiles with counting changes, over a daily panel that shows one day: email revenue and open rate as bars over their pale goals on two axes, split by a dashed marker. Hover a bar for its tooltip, swipe or use the arrow keys to step through days as the pair slides and morphs, and refresh to jump back to today.",
+  "main": "email-performance.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": ["chart-kit"],
+  "dependencies": {
+    "animejs": "4.5.0"
+  },
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "EmailPerformanceChart",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "group": "Look",
+        "type": "select",
+        "options": ["auto", "light", "dark"],
+        "default": "auto",
+        "usage": false
+      },
+      {
+        "prop": "title",
+        "label": "Title",
+        "group": "Content",
+        "type": "text",
+        "maxLength": 40,
+        "default": "Email performance"
+      },
+      {
+        "prop": "changeLabel",
+        "label": "Change label",
+        "group": "Content",
+        "type": "text",
+        "maxLength": 30,
+        "default": "vs last month"
+      },
+      {
+        "prop": "currency",
+        "label": "Currency",
+        "group": "Data",
+        "type": "select",
+        "options": ["USD", "EUR", "GBP", "JPY"],
+        "default": "USD"
+      }
+    ]
+  },
+  "agent": {
+    "family": "chart-kit",
+    "look": [
+      "light-and-dark"
+    ],
+    "notes": "Part of the chart-kit family (62 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

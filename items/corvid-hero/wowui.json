@@ -1,0 +1,43 @@
+{
+  "title": "Corvid Hero",
+  "slug": "corvid-hero",
+  "type": "block",
+  "category": "hero",
+  "tags": ["saas", "animated", "glass"],
+  "tier": "free",
+  "description": "Product hero for a developer tool: words blur up one by one, a fluted glass colour ribbon drifts behind a glassy app window and phone, with a sticky header, sliding mega menu and a phone drawer.",
+  "main": "corvid-hero.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "dependencies": {},
+  "agent": {
+    "family": "corvid",
+    "look": [
+      "light",
+      "minimal",
+      "glass",
+      "technical",
+      "sans",
+      "mono"
+    ],
+    "theme": {
+      "scheme": "light",
+      "fonts": [
+        "Geist (sans)",
+        "Geist Mono (mono)"
+      ],
+      "colors": {
+        "--ch-ink": "#1a1a1a",
+        "--ch-ground": "#f2f2f0",
+        "--ch-accent": "#6a3cff",
+        "--ch-glass-light": "#8ef2d4",
+        "--ch-glass-main": "#00b894",
+        "--ch-glass-deep": "#5a2cff",
+        "--cm-go": "#299236",
+        "--cm-rule": "#d2d2d2"
+      },
+      "where": "Defaults are corvidHeroColors in files/corvid-hero-content.ts, and the colors prop (ink, ground, accent, glassLight, glassMain, glassDeep) overrides them. The window and phone mockups keep their own --cm-* greys in files/corvid-window.tsx and files/corvid-phone.tsx; fonts are @font-face rules in files/corvid-hero.css (Corvid Sans is Geist)."
+    },
+    "notes": "An opening hero for a developer tool or SaaS page, with its own sticky header, sliding mega menu and phone drawer. A raw WebGL fluted glass ribbon drifts behind a glassy app window and phone mockup, with a fallback when WebGL is missing. Fonts load from the WowUI CDN. It looks close to the kestrova template, so use one or the other on a page. To match another palette pass the colors prop (see theme)."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Live Session",
+  "slug": "widget-ev-charging-live-session",
+  "type": "widget",
+  "category": "ev-charging",
+  "tags": ["operations", "animated", "interactive", "light-dark", "customisable"],
+  "tier": "free",
+  "description": "A DC session's SoC ring, kW, time to limit, kWh and cost over the car's taper curve; the dot rides the curve as it slows past 80 %, drops to zero when the car stops at its limit and starts the idle-fee countdown, and you can scrub the curve or raise the limit to resume.",
+  "main": "live-session.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": [
+    "widget-kit"
+  ],
+  "dependencies": {
+    "@fluentui/react-icons": "2.0.341",
+    "motion": "12.43.0"
+  },
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "LiveSessionWidget",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "group": "Look",
+        "type": "select",
+        "options": [
+          "auto",
+          "light",
+          "dark"
+        ],
+        "default": "auto",
+        "usage": false
+      }
+    ]
+  },
+  "agent": {
+    "family": "widget-kit",
+    "look": [
+      "light-and-dark"
+    ],
+    "notes": "Part of the widget-kit family (366 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

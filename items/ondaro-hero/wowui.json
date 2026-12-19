@@ -1,0 +1,41 @@
+{
+  "title": "Ondaro Hero",
+  "slug": "ondaro-hero",
+  "type": "block",
+  "category": "hero",
+  "tags": ["saas", "animated", "scroll", "hover"],
+  "tier": "free",
+  "description": "SaaS hero inside a fixed paper frame with a nav notched into its top edge: hide on scroll nav, hover dropdown, a rolling phone menu, a lead form that validates and turns into a live analysing card, and a featured podcast player strip.",
+  "main": "ondaro-hero.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "dependencies": {
+    "lenis": "1.3.30"
+  },
+  "agent": {
+    "family": "ondaro",
+    "look": [
+      "dark",
+      "bold",
+      "warm",
+      "sans"
+    ],
+    "theme": {
+      "scheme": "dark",
+      "fonts": [
+        "Onest (sans)"
+      ],
+      "colors": {
+        "--oh-ink": "#15171c",
+        "--oh-paper": "#f4f3ef",
+        "--oh-accent": "#ffa26b",
+        "--oh-muted": "#8f9097",
+        "--oh-raised": "#22242b",
+        "--ep-bg": "#1e1730",
+        "--ep-lilac": "#b79cff"
+      },
+      "where": "The --oh-* variables are set on the root in files/ondaro-hero.tsx and ink, paper, accent and muted can be overridden with the colors prop. The podcast card colours (--ep-*) are in files/episode-card.tsx; Onest is self hosted as \"Ondaro Sans\" in files/ondaro-hero.css."
+    },
+    "notes": "The opening section of a SaaS landing page: a dark hero with headline, a two field lead form that turns into an analysing card, and a featured podcast strip. It brings its own nav notched into a paper frame that is position fixed around the whole viewport, so do not add another navbar and expect the frame to stay on every section below. The podcast host photo (assets/media, WowUI CDN) is passed as a prop. No sibling pieces. To match another palette, use the colors prop (see theme)."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Wrenly",
+  "slug": "wrenly",
+  "type": "template",
+  "category": "saas",
+  "tags": ["saas", "operations", "minimal", "animated", "scroll", "hover", "interactive", "responsive"],
+  "tier": "free",
+  "description": "A warm, light AI operations SaaS landing page with a sunflower gold accent and contour line textures. The hero shows a live request flowing through a three step workflow into a result card, followed by a customer logo row, testimonial cards with stats, auto rotating product tabs with animated product windows, a wired row of toy block app tiles, department tabs of workflow cards, six pastel benefit cards with animated mini dashboards, an endless task marquee, industry cards and a gold closing band with floating tiles.",
+  "source": "source",
+  "entry": "src/main.tsx",
+  "styling": "tailwind",
+  "agent": {
+    "family": "wrenly",
+    "look": ["light", "sans"],
+    "theme": {
+      "scheme": "light",
+      "fonts": ["Geist (sans)"],
+      "colors": {
+        "--color-paper": "#faf9f6",
+        "--color-ink": "#0f0e0a",
+        "--color-brand": "#e6c235",
+        "--color-brand-ink": "#625312",
+        "--color-violet": "#6b4eff"
+      },
+      "where": "colour and font tokens in source/src/styles/tokens.css"
+    },
+    "notes": "A standalone website. When it sits next to other families, set its colours and fonts (see theme) to the page's own."
+  }
+}

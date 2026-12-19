@@ -1,0 +1,40 @@
+{
+  "title": "Glimmo Pricing",
+  "slug": "glimmo-pricing",
+  "type": "block",
+  "category": "pricing",
+  "tags": ["animated", "hover", "interactive"],
+  "tier": "free",
+  "description": "Four plan pricing on aligned subgrid cards: a monthly or yearly switch rolls every price to its new value, size tiles retune sparks, estimates and savings with the same count up, and the headline scrambles into coloured symbols around the cursor.",
+  "main": "glimmo-pricing.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "dependencies": {},
+  "agent": {
+    "family": "glimmo",
+    "look": [
+      "light",
+      "minimal",
+      "sans"
+    ],
+    "theme": {
+      "scheme": "light",
+      "fonts": [
+        "Inter Tight (sans)",
+        "Inter (sans)"
+      ],
+      "colors": {
+        "--gp-bg": "#f7f7f5",
+        "--gp-card": "#fff",
+        "--gp-ink": "#17181a",
+        "--gp-mute": "#727477",
+        "--gp-line": "#e5e6e3",
+        "--gp-btn": "#17181a",
+        "--gp-hl-bg": "#e0f5f1",
+        "--gp-off-bg": "#ffe6dc"
+      },
+      "where": "The --gp-* variables are set on the root in files/glimmo-pricing.tsx; the colors prop (bg, card, ink, line, button, highlightBg and more) overrides them and scrambleColors sets the headline symbols. Fonts are Inter Tight and Inter, named Glimmo Display and Glimmo Sans in files/glimmo-pricing.css."
+    },
+    "notes": "A four plan pricing section with a monthly or yearly switch, size tiles and prices that count up, for the pricing area of a light SaaS page. It needs a wide container for its four aligned cards. It has no fixed parts and no media besides its fonts. It has no family siblings in WowUI, so to fit another palette, set the colors prop and scrambleColors, or edit the values in theme."
+  }
+}

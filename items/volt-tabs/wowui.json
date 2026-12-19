@@ -1,0 +1,38 @@
+{
+  "title": "Volt Tabs",
+  "slug": "volt-tabs",
+  "type": "component",
+  "category": "navigation",
+  "tags": ["animated", "interactive", "sound", "customisable"],
+  "tier": "free",
+  "description": "Tabs on a raised tile that springs from tab to tab and stretches as it travels, over a panel whose content slides in from the side you are heading to. A faint ghost follows the pointer, a light rides the edge of the well, pressing dents the outline and crackles. Real tablist with arrow keys, Home and End, and soft Web Audio clicks.",
+  "main": "volt-tabs.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": ["volt-kit"],
+  "dependencies": {},
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "VoltTabs",
+    "usageProps": "defaultValue=\"plan\" items={[{ value: \"plan\", label: \"Plan\", content: \"Where the project stands.\" }, { value: \"recent\", label: \"Recent\", content: \"The latest changes.\" }, { value: \"setup\", label: \"Setup\", content: \"How it looks and sounds.\" }]}",
+    "controls": [
+      { "prop": "count", "label": "Tabs", "group": "Content", "type": "number", "min": 2, "max": 4, "step": 1, "default": 3, "usage": false },
+      { "prop": "label", "label": "Label (for screen readers)", "group": "Content", "type": "text", "maxLength": 40, "default": "Sections" },
+      { "prop": "width", "label": "Width (px)", "group": "Shape", "type": "number", "min": 260, "max": 520, "step": 4, "default": 324 },
+      { "prop": "height", "label": "Panel height (px)", "group": "Shape", "type": "number", "min": 80, "max": 260, "step": 1, "default": 117 },
+      { "prop": "size", "label": "Size", "group": "Shape", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+      { "prop": "accent", "label": "Spark colour", "group": "Colour", "type": "color", "default": "#3fa9ff" },
+      { "prop": "glide", "label": "Tile spring (ms)", "group": "Behaviour", "type": "number", "min": 120, "max": 1000, "step": 20, "default": 380 },
+      { "prop": "effects", "label": "Sparks and soft outline", "group": "Behaviour", "type": "boolean", "default": true },
+      { "prop": "sound", "label": "Sound", "group": "Sound", "type": "boolean", "default": true },
+      { "prop": "volume", "label": "Volume", "group": "Sound", "type": "number", "min": 0, "max": 1, "step": 0.05, "default": 0.3 }
+    ]
+  },
+  "agent": {
+    "family": "volt-kit",
+    "look": [
+      "dark"
+    ],
+    "notes": "Part of the volt-kit family (43 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

@@ -1,0 +1,49 @@
+/* How antd parts sit with the widgets: icon size in small buttons and the theme's cursor. Plain CSS. */
+/* A 16px glyph crowds a 24px button: small buttons draw their icons at 14px. Your size-* class still wins. */
+@layer base {
+  .ant-btn-sm svg.fui-Icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Interactive antd parts take the theme's cursor */
+@layer components {
+  :is(
+    .ant-btn,
+    .ant-segmented-item,
+    .ant-switch,
+    .ant-tabs-tab,
+    .ant-tag-checkable,
+    .ant-checkbox-wrapper,
+    .ant-radio-wrapper,
+    .ant-select,
+    .ant-select-item,
+    .ant-slider,
+    .ant-collapse-header,
+    .ant-pagination-item,
+    .ant-menu-item,
+    .ant-dropdown-menu-item,
+    .ant-picker-cell,
+    .ant-rate-star,
+    .ant-tree-node-content-wrapper,
+    .ant-card-hoverable,
+    .ant-input-clear-icon,
+    .ant-modal-close,
+    .ant-drawer-close,
+    .anticon[tabindex]
+  ):not(
+    :disabled,
+    [disabled],
+    [aria-disabled="true"],
+    [class*="-disabled "],
+    [class$="-disabled"],
+    [class*="-loading "],
+    [class$="-loading"]
+  ) {
+    cursor: var(--ant-cursor-interactive, pointer);
+  }
+  label:has(.ant-switch):not(:has(.ant-switch-disabled, .ant-switch-loading)) {
+    cursor: var(--ant-cursor-interactive, pointer);
+  }
+}

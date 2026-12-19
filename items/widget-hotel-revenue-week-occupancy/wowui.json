@@ -1,0 +1,45 @@
+{
+  "title": "Week Occupancy",
+  "slug": "widget-hotel-revenue-week-occupancy",
+  "type": "widget",
+  "category": "hotel-revenue",
+  "tags": ["travel", "animated", "interactive", "light-dark", "customisable"],
+  "tier": "free",
+  "description": "One rail per room type grows to this ISO week's occupancy, colored blue, orange, volcano or red as it fills; switch weeks, or tap a rail to see its seven nights as filling dots.",
+  "main": "week-occupancy.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": [
+    "widget-kit"
+  ],
+  "dependencies": {
+    "@fluentui/react-icons": "2.0.341",
+    "motion": "12.43.0"
+  },
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "WeekOccupancyWidget",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "group": "Look",
+        "type": "select",
+        "options": [
+          "auto",
+          "light",
+          "dark"
+        ],
+        "default": "auto",
+        "usage": false
+      }
+    ]
+  },
+  "agent": {
+    "family": "widget-kit",
+    "look": [
+      "light-and-dark"
+    ],
+    "notes": "Part of the widget-kit family (366 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

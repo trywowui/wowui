@@ -1,0 +1,45 @@
+{
+  "title": "Floor Comfort Map",
+  "slug": "widget-building-floor-comfort",
+  "type": "widget",
+  "category": "building",
+  "tags": ["operations", "animated", "interactive", "light-dark", "customisable"],
+  "tier": "free",
+  "description": "A floor plan with zones tinted by temperature or CO₂; readings drift live, the crowded boardroom pulses a CO₂ alarm, and hovering a zone fills the hero with its values and face occupants.",
+  "main": "floor-comfort.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "FloorComfortWidget",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "group": "Look",
+        "type": "select",
+        "options": [
+          "auto",
+          "light",
+          "dark"
+        ],
+        "default": "auto",
+        "usage": false
+      }
+    ]
+  },
+  "requires": [
+    "widget-kit"
+  ],
+  "dependencies": {
+    "@fluentui/react-icons": "2.0.341",
+    "motion": "12.43.0"
+  },
+  "agent": {
+    "family": "widget-kit",
+    "look": [
+      "light-and-dark"
+    ],
+    "notes": "Part of the widget-kit family (366 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

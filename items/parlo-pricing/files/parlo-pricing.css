@@ -1,0 +1,270 @@
+@font-face {
+  font-family: "Parlo Sans";
+  src: url("__WOWUI_ASSETS__/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Brand tokens */
+.parlo-pricing {
+  --pp-ink: #121521;
+  --pp-text: #272b36;
+  --pp-muted: #67645d;
+  --pp-faint: #cdc9c1;
+  --pp-page: #f7f6f3;
+  --pp-card: #f4f3ef;
+  --pp-accent: #6c5ce7;
+  --pp-line: rgb(60 40 20 / 0.06);
+  --pp-hairline: rgb(60 40 20 / 0.05);
+  --pp-plus: #a09c93;
+  --pp-cta-edge: rgb(0 0 0 / 0.04);
+  --pp-cta-hover: rgb(38 42 58 / 0.8);
+  --pp-cta-press: rgb(38 42 58 / 0.6);
+  --pp-sans: "Parlo Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Springs sampled from the original (stiffness/damping solved, then baked into linear()) */
+  --pp-spring-pop: linear(
+    0,
+    0.037,
+    0.12,
+    0.231,
+    0.354,
+    0.477,
+    0.593,
+    0.701,
+    0.79,
+    0.863,
+    0.921,
+    0.966,
+    0.999,
+    1.021,
+    1.035,
+    1.042,
+    1.045,
+    1.044,
+    1.04,
+    1.036,
+    1.03,
+    1.024,
+    1.019,
+    1.014,
+    1.01,
+    1.007,
+    1.004,
+    1.002,
+    1,
+    0.999,
+    0.999,
+    0.998,
+    0.998,
+    0.998,
+    0.998,
+    0.998,
+    0.999,
+    0.999,
+    0.999,
+    0.999,
+    1
+  );
+  --pp-spring-card: linear(
+    0,
+    0.026,
+    0.085,
+    0.166,
+    0.257,
+    0.352,
+    0.446,
+    0.539,
+    0.62,
+    0.693,
+    0.757,
+    0.811,
+    0.857,
+    0.895,
+    0.926,
+    0.951,
+    0.97,
+    0.985,
+    0.996,
+    1.003,
+    1.009,
+    1.012,
+    1.014,
+    1.014,
+    1.014,
+    1.013,
+    1.012,
+    1.011,
+    1.01,
+    1.008,
+    1.007,
+    1.006,
+    1.005,
+    1.004,
+    1.003,
+    1.002,
+    1.002,
+    1.001,
+    1.001,
+    1,
+    1
+  );
+  --pp-spring-text: linear(
+    0,
+    0.086,
+    0.224,
+    0.355,
+    0.467,
+    0.559,
+    0.637,
+    0.701,
+    0.754,
+    0.797,
+    0.833,
+    0.863,
+    0.887,
+    0.906,
+    0.923,
+    0.937,
+    0.948,
+    0.957,
+    0.965,
+    0.971,
+    0.976,
+    0.98,
+    0.984,
+    0.987,
+    0.989,
+    0.991,
+    0.992,
+    0.994,
+    0.995,
+    0.996,
+    0.997,
+    0.997,
+    0.998,
+    0.998,
+    0.998,
+    0.999,
+    0.999,
+    0.999,
+    0.999,
+    0.999,
+    1
+  );
+  --pp-spring-layout: linear(
+    0,
+    0.031,
+    0.104,
+    0.191,
+    0.286,
+    0.393,
+    0.486,
+    0.573,
+    0.659,
+    0.727,
+    0.786,
+    0.84,
+    0.88,
+    0.913,
+    0.941,
+    0.961,
+    0.977,
+    0.989,
+    0.997,
+    1.003,
+    1.007,
+    1.009,
+    1.01,
+    1.01,
+    1.01,
+    1.009,
+    1.008,
+    1.007,
+    1.006,
+    1.005,
+    1.004,
+    1.003,
+    1.003,
+    1.002,
+    1.002,
+    1.001,
+    1.001,
+    1.001,
+    1,
+    1,
+    1
+  );
+  --pp-ease: cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.parlo-pricing *,
+.parlo-pricing *::before,
+.parlo-pricing *::after {
+  box-sizing: border-box;
+}
+
+/* Entrance: paused until the section scrolls into view and gets data-shown */
+
+.parlo-pricing-rise {
+  animation: pp-rise 2.036s var(--pp-spring-text) var(--d, 0s) both paused;
+}
+
+.parlo-pricing-card {
+  animation: pp-pop-card 0.804s var(--pp-spring-card) 0.15s both paused;
+}
+
+.parlo-pricing-cloud {
+  animation: pp-pop-cloud 0.884s var(--pp-spring-pop) 0.3s both paused;
+}
+
+/* :where keeps this at one class, so the reduced motion rule below still wins */
+:where(.parlo-pricing-icon)[data-pop] {
+  animation: pp-pop 0.884s var(--pp-spring-pop) var(--d, 0s) both paused;
+}
+
+.parlo-pricing[data-shown]
+  :is(
+    .parlo-pricing-rise,
+    .parlo-pricing-card,
+    .parlo-pricing-cloud,
+    .parlo-pricing-icon
+  ) {
+  animation-play-state: running;
+}
+
+@keyframes pp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(140px);
+  }
+}
+
+@keyframes pp-pop-card {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes pp-pop-cloud {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes pp-pop {
+  from {
+    opacity: 0;
+    transform: translateY(var(--y0, 0px)) rotate(0deg) scale(0);
+  }
+}
+
+/* Unlayered and last, so it outranks every utility class and the entrance without !important */
+@media (prefers-reduced-motion: reduce) {
+  .parlo-pricing,
+  .parlo-pricing * {
+    animation: none;
+    transition: none;
+  }
+}

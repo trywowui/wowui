@@ -1,0 +1,82 @@
+/* Chart kit tokens. Plain CSS, so it works in any project with or without Tailwind.
+
+   Re-theme every chart here: change the eight series colours (--wui-chart-1 to --wui-chart-8), the rise and fall
+   colours and the neutrals. Light values sit on :root and on any .light element, dark values on any .dark element
+   (ChartTheme puts one of the two on its wrapper; a .dark on <html> works too).
+
+   The palette, in the order charts use it: 1 Iris (violet blue), 2 Lagoon (teal), 3 Saffron (amber), 4 Orchid
+   (magenta), 5 Sky (azure), 6 Ember (vermilion), 7 Moss (olive), 8 Slate (blue grey). Neighbours differ in lightness
+   as well as hue, so the first three stay apart for red-green and blue-yellow colour blindness; rise and fall always
+   come with an arrow or a sign, never colour alone. Their lighter and deeper tones are in chart-kit-tones.css. */
+@import "./chart-kit-tones.css";
+
+:root,
+.light {
+  --wui-chart-page: #f3f3f6;
+  --wui-chart-surface: #ffffff;
+  --wui-chart-sunken: #f7f7f9;
+  --wui-chart-track: #ededf1;
+  --wui-chart-track-strong: #d7d7de;
+  --wui-chart-text: #15151c;
+  --wui-chart-text-2: #585867;
+  --wui-chart-text-3: #9c9cab;
+  --wui-chart-text-4: #cfcfd8;
+  --wui-chart-axis: #9c9cab;
+  --wui-chart-grid: #ececf1;
+  --wui-chart-grid-strong: #d7d7de;
+  --wui-chart-ring: #e8e8ee;
+  --wui-chart-edge: rgb(21 21 28 / 0.04);
+  --wui-chart-tooltip: #17171e;
+  --wui-chart-tooltip-edge: #2a2a33;
+  --wui-chart-tooltip-muted: #c9c9d4;
+  --wui-chart-on-fill: #ffffff;
+  --wui-chart-1: #5b4fe8; /* Iris */
+  --wui-chart-2: #0f9e8a; /* Lagoon */
+  --wui-chart-3: #d98a00; /* Saffron */
+  --wui-chart-4: #bd45c6; /* Orchid */
+  --wui-chart-5: #2b86d6; /* Sky */
+  --wui-chart-6: #e05a2b; /* Ember */
+  --wui-chart-7: #5e9420; /* Moss */
+  --wui-chart-8: #66728f; /* Slate */
+  --wui-chart-up: #11996a; /* Rise */
+  --wui-chart-down: #d93b4a; /* Fall */
+  --wui-chart-font: ui-rounded, system-ui, sans-serif;
+  --wui-chart-tooltip-glow: rgb(255 255 255 / 0.24);
+}
+
+.dark {
+  --wui-chart-page: #0a0a0e;
+  --wui-chart-surface: #15151b;
+  --wui-chart-sunken: #1b1b22;
+  --wui-chart-track: #23232b;
+  --wui-chart-track-strong: #34343f;
+  --wui-chart-text: #f3f3f7;
+  --wui-chart-text-2: #b1b1bf;
+  --wui-chart-text-3: #777787;
+  --wui-chart-text-4: #4a4a57;
+  --wui-chart-axis: #777787;
+  --wui-chart-grid: #24242d;
+  --wui-chart-grid-strong: #34343f;
+  --wui-chart-ring: #2b2b35;
+  --wui-chart-edge: rgb(255 255 255 / 0.06);
+  --wui-chart-tooltip: #272731;
+  --wui-chart-tooltip-edge: #3a3a46;
+  --wui-chart-tooltip-muted: #9d9dad;
+  --wui-chart-on-fill: #ffffff;
+  --wui-chart-1: #8d85ff; /* Iris */
+  --wui-chart-2: #34d3b8; /* Lagoon */
+  --wui-chart-3: #f7bc45; /* Saffron */
+  --wui-chart-4: #e58bee; /* Orchid */
+  --wui-chart-5: #64b6f7; /* Sky */
+  --wui-chart-6: #ff8d60; /* Ember */
+  --wui-chart-7: #a5d45a; /* Moss */
+  --wui-chart-8: #a4afc8; /* Slate */
+  --wui-chart-up: #3dd597; /* Rise */
+  --wui-chart-down: #ff6f7a; /* Fall */
+  --wui-chart-tooltip-glow: rgb(255 255 255 / 0.08);
+}
+
+/* Text boxes rounded up to whole pixels, so counting numbers never nudge their neighbours by a fraction */
+.wui-chart-hug {
+  width: calc-size(fit-content, round(up, size, 1px));
+}

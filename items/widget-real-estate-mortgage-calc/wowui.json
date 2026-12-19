@@ -1,0 +1,45 @@
+{
+  "title": "Mortgage",
+  "slug": "widget-real-estate-mortgage-calc",
+  "type": "widget",
+  "category": "real-estate",
+  "tags": ["real-estate", "animated", "interactive", "light-dark", "customisable"],
+  "tier": "free",
+  "description": "Monthly payment for a listing split into principal, interest, tax and insurance; drag the down-payment slider or switch 15Y and 30Y and the hero rolls, the split bar reflows and PMI appears below 20%.",
+  "main": "mortgage-calc.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": [
+    "widget-kit"
+  ],
+  "dependencies": {
+    "@fluentui/react-icons": "2.0.341",
+    "motion": "12.43.0"
+  },
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "MortgageCalcWidget",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "group": "Look",
+        "type": "select",
+        "options": [
+          "auto",
+          "light",
+          "dark"
+        ],
+        "default": "auto",
+        "usage": false
+      }
+    ]
+  },
+  "agent": {
+    "family": "widget-kit",
+    "look": [
+      "light-and-dark"
+    ],
+    "notes": "Part of the widget-kit family (366 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

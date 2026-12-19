@@ -1,0 +1,95 @@
+/* Keyframes the widget shell and the UI parts animate with. Plain CSS. */
+/* The glow's sweep angle, registered so it can animate as an angle */
+@property --wui-glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes wui-glow-spin {
+  to {
+    --wui-glow-angle: 360deg;
+  }
+}
+@keyframes wui-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes wui-shrink-in {
+  from {
+    opacity: 0;
+    scale: 1.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes wui-shimmer {
+  from {
+    mask-position: var(--shimmer-from) 0;
+  }
+  to {
+    mask-position: var(--shimmer-to) 0;
+  }
+}
+@keyframes wui-breathe {
+  from {
+    scale: 1;
+  }
+  50% {
+    scale: var(--breathe-scale);
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes wui-fade-pulse {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  50% {
+    opacity: var(--fade-pulse-dim);
+    scale: var(--fade-pulse-scale);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes wui-ring {
+  from {
+    scale: 0.8;
+    opacity: 0.5;
+  }
+  to {
+    scale: 2.4;
+    opacity: 0;
+  }
+}
+@keyframes wui-shake {
+  from {
+    translate: 0;
+  }
+  20% {
+    translate: calc(var(--shake-distance) * -1);
+  }
+  40% {
+    translate: var(--shake-distance);
+  }
+  60% {
+    translate: calc(var(--shake-distance) * -0.5);
+  }
+  80% {
+    translate: calc(var(--shake-distance) * 0.5);
+  }
+  to {
+    translate: 0;
+  }
+}

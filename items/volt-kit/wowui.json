@@ -1,0 +1,10 @@
+{
+  "title": "Volt kit",
+  "slug": "volt-kit",
+  "type": "kit",
+  "tier": "free",
+  "description": "Shared code for every Volt component: the Web Audio voice, sparks, the jelly outline, a spring stepper and the Volt design tokens. Installed once to components/wowui/volt-kit and imported by each Volt item with a relative path.",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "dependencies": {}
+}

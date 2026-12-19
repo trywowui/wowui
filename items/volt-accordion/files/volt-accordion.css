@@ -1,0 +1,37 @@
+/* Only what classes cannot say cleanly. Plain CSS, works with or without Tailwind. */
+/* A 1px ring: the padding box minus the content box */
+.volt-accordion-ring {
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* Open row glow rising from the bottom edge, eased by hand over eleven stops */
+.volt-accordion-glow {
+  background: radial-gradient(
+    74% 32% at 50% 100%,
+    var(--volt-glow) 0%,
+    color-mix(in srgb, var(--volt-glow) 95.6%, transparent) 10%,
+    color-mix(in srgb, var(--volt-glow) 83.5%, transparent) 20%,
+    color-mix(in srgb, var(--volt-glow) 66.7%, transparent) 30%,
+    color-mix(in srgb, var(--volt-glow) 48.7%, transparent) 40%,
+    color-mix(in srgb, var(--volt-glow) 32.5%, transparent) 50%,
+    color-mix(in srgb, var(--volt-glow) 19.8%, transparent) 60%,
+    color-mix(in srgb, var(--volt-glow) 11%, transparent) 70%,
+    color-mix(in srgb, var(--volt-glow) 5.6%, transparent) 80%,
+    color-mix(in srgb, var(--volt-glow) 2.2%, transparent) 90%,
+    transparent 100%
+  );
+}
+/* Edge light that follows the pointer over a row */
+.volt-accordion-pointer {
+  background: radial-gradient(
+    circle calc(var(--volt-accordion-size) * 0.5) at
+      var(--volt-accordion-mx, 50%) var(--volt-accordion-my, 50%),
+    color-mix(in srgb, #fff 22%, transparent),
+    transparent 100%
+  );
+}

@@ -1,0 +1,118 @@
+/* Only what classes cannot say cleanly. Plain CSS, works with or without Tailwind. */
+/* A 1px ring: the padding box minus the content box */
+.volt-status-ring {
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* Lit glow rising from the bottom edge, eased by hand over eleven stops */
+.volt-status-glow {
+  background: radial-gradient(
+    74% 32% at 50% 100%,
+    var(--volt-glow) 0%,
+    color-mix(in srgb, var(--volt-glow) 95.6%, transparent) 10%,
+    color-mix(in srgb, var(--volt-glow) 83.5%, transparent) 20%,
+    color-mix(in srgb, var(--volt-glow) 66.7%, transparent) 30%,
+    color-mix(in srgb, var(--volt-glow) 48.7%, transparent) 40%,
+    color-mix(in srgb, var(--volt-glow) 32.5%, transparent) 50%,
+    color-mix(in srgb, var(--volt-glow) 19.8%, transparent) 60%,
+    color-mix(in srgb, var(--volt-glow) 11%, transparent) 70%,
+    color-mix(in srgb, var(--volt-glow) 5.6%, transparent) 80%,
+    color-mix(in srgb, var(--volt-glow) 2.2%, transparent) 90%,
+    transparent 100%
+  );
+}
+/* Edge light that follows the pointer over the tile */
+.volt-status-pointer {
+  background: radial-gradient(
+    circle calc(var(--volt-status-size) * 0.5) at var(--volt-status-mx, 50%)
+      var(--volt-status-my, 50%),
+    color-mix(in srgb, #fff 22%, transparent),
+    transparent 100%
+  );
+}
+/* The rolling name fades out at its top and bottom edges */
+.volt-status-says {
+  -webkit-mask-image: linear-gradient(
+    #0000 0.06em,
+    #000 0.46em calc(100% - 0.46em),
+    #0000 calc(100% - 0.06em)
+  );
+  mask-image: linear-gradient(
+    #0000 0.06em,
+    #000 0.46em calc(100% - 0.46em),
+    #0000 calc(100% - 0.06em)
+  );
+}
+@keyframes volt-status-in {
+  0% {
+    opacity: 0.3;
+    transform: translateY(100%);
+  }
+}
+@keyframes volt-status-out {
+  to {
+    opacity: 0.3;
+    transform: translateY(-100%);
+  }
+}
+/* The lit lamp glows in the accent (Tailwind's shadow utilities would add empty ring layers).
+   It catches light when it turns on, blinks twice for Busy and breathes for Away. Kept together
+   here so the state loops override the catch, as in the original. */
+.volt-status-lamp[data-on="true"] {
+  box-shadow:
+    0 0 calc(7px * var(--volt-status-s))
+      color-mix(in srgb, var(--volt-status-accent) 75%, transparent),
+    0 0 calc(18px * var(--volt-status-s))
+      color-mix(in srgb, var(--volt-status-accent) 35%, transparent);
+  animation: volt-status-catch 0.44s linear;
+}
+.volt-status[data-state="busy"] .volt-status-lamp {
+  animation: volt-status-busy 1.4s linear infinite;
+}
+.volt-status[data-state="away"] .volt-status-lamp {
+  animation: volt-status-breathe 2.6s ease-in-out infinite;
+}
+@keyframes volt-status-catch {
+  0% {
+    opacity: 0.1;
+  }
+  10% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.15;
+  }
+  31% {
+    opacity: 0.9;
+  }
+  39% {
+    opacity: 0.3;
+  }
+  54%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes volt-status-busy {
+  0%,
+  9%,
+  18%,
+  27%,
+  100% {
+    opacity: 1;
+  }
+  4.5%,
+  22.5% {
+    opacity: 0.12;
+  }
+}
+@keyframes volt-status-breathe {
+  50% {
+    opacity: 0.22;
+  }
+}

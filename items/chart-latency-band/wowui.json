@@ -1,0 +1,61 @@
+{
+  "title": "Latency Band",
+  "slug": "chart-latency-band",
+  "type": "chart",
+  "category": "range-scatter",
+  "tags": ["saas", "operations", "animated", "interactive", "light-dark", "customisable"],
+  "tier": "free",
+  "description": "An API's response time against its alert band: a glowing line with a pulsing latest reading, the band you can drag or step from two cards, and request volume by response time as bars on the side. Switch p95 or p50 and Week, Month or Year, zoom the axis, and everything morphs while the values count.",
+  "main": "latency-band.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": ["chart-kit"],
+  "dependencies": {
+    "animejs": "4.5.0"
+  },
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "LatencyBandChart",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "group": "Look",
+        "type": "select",
+        "options": ["auto", "light", "dark"],
+        "default": "auto",
+        "usage": false
+      },
+      {
+        "prop": "defaultPercentile",
+        "label": "Percentile",
+        "group": "Data",
+        "type": "select",
+        "options": ["p95", "p50"],
+        "default": "p95"
+      },
+      {
+        "prop": "defaultPeriod",
+        "label": "Period",
+        "group": "Data",
+        "type": "select",
+        "options": ["week", "month", "year"],
+        "default": "week"
+      },
+      {
+        "prop": "service",
+        "label": "Service",
+        "group": "Content",
+        "type": "text",
+        "default": "Checkout API"
+      }
+    ]
+  },
+  "agent": {
+    "family": "chart-kit",
+    "look": [
+      "light-and-dark"
+    ],
+    "notes": "Part of the chart-kit family (62 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

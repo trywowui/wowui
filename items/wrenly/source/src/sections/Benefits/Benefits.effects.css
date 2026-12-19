@@ -1,0 +1,45 @@
+/* Benefits motion. Armed only when html.anim is set (motion allowed) and played once the card
+   gets .in from src/lib/reveal.ts. Stagger index comes from --i. */
+
+/* Check grid: each cell fills white, then its tick pops in */
+.anim .bn-cell {
+  background: #fff6;
+  box-shadow: none;
+}
+.anim .bn-cell svg {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.anim .in .bn-cell {
+  animation: pv-fill 0.35s ease forwards;
+  animation-delay: calc(0.25s + var(--i) * 45ms);
+}
+.anim .in .bn-cell svg {
+  animation: pv-pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+  animation-delay: calc(0.3s + var(--i) * 45ms);
+}
+
+/* Benchmark bars grow from the left, one row after another */
+.anim .bn-bar {
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+}
+.anim .in .bn-bar {
+  transform: none;
+  transition-delay: calc(0.3s + var(--i) * 0.15s);
+}
+
+/* Dashboard trend: the line draws, then the area under it fades in */
+.anim .bn-line {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+}
+.anim .bn-area {
+  opacity: 0;
+}
+.anim .in .bn-line {
+  animation: pv-draw 1.4s ease forwards 0.3s;
+}
+.anim .in .bn-area {
+  animation: pv-lit 0.8s ease forwards 1.2s;
+}

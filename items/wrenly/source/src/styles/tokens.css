@@ -1,0 +1,37 @@
+/* Wrenly design tokens. Change the brand here: every section reads these through Tailwind classes
+   (bg-brand, text-ink, border-line, font-sans...) or as CSS variables (var(--color-brand)). */
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #faf9f6;
+  --color-paper-2: #f4f2ee;
+  --color-white: #ffffff;
+  --color-ink: #0f0e0a;
+  --color-ink-2: #2a2d25;
+  --color-mute: #5c6056;
+  --color-mute-2: #8d9187;
+  --color-line: #e7e5e0;
+  --color-line-2: #dbd9d2;
+
+  /* Brand accent: buttons, highlights, closing band */
+  --color-brand: #e6c235;
+  --color-brand-hover: #f0cd4a;
+  --color-brand-soft: #faf0c7;
+  --color-brand-ink: #625312;
+  --color-wire: #dbcd97;
+
+  --color-violet: #6b4eff;
+  --color-violet-soft: #ece8ff;
+  --color-stamp: #262626;
+
+  /* Pastel tones of app tiles, benefit cards and industry icons */
+  --color-tone-mint: #d3f3e3;
+  --color-tone-sky: #d9e8ff;
+  --color-tone-gold: #f7e8b0;
+  --color-tone-lilac: #e6deff;
+  --color-tone-peach: #ffe1ce;
+  --color-tone-sand: #efeadb;
+  --color-tone-ink: #1e1c16;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}

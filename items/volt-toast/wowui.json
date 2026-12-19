@@ -1,0 +1,39 @@
+{
+  "title": "Volt Toast",
+  "slug": "volt-toast",
+  "type": "component",
+  "category": "feedback",
+  "tags": ["animated", "interactive", "sound", "customisable"],
+  "tier": "free",
+  "description": "A toast with a spark. Press the key and a pill slides up from the bottom of the window on a spring, its mark draws itself, the outline dents and sparks fly off both ends with a chime. A glowing ring around the close button counts down and pauses while you hover. Polite live region, real buttons and soft Web Audio clicks.",
+  "main": "volt-toast.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": ["volt-kit"],
+  "dependencies": {},
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "VoltToast",
+    "usageProps": "onOpenChange={(open) => console.log(open)}",
+    "controls": [
+      { "prop": "message", "label": "Message", "group": "Content", "type": "text", "maxLength": 60, "default": "Added to your board" },
+      { "prop": "kind", "label": "Kind", "group": "Content", "type": "select", "options": ["done", "failed", "info"], "default": "done", "usageProp": "variant" },
+      { "prop": "buttonLabel", "label": "Button", "group": "Content", "type": "text", "maxLength": 30, "default": "Show toast", "usageProp": "children" },
+      { "prop": "defaultOpen", "label": "Starts open", "group": "Content", "type": "boolean", "default": false },
+      { "prop": "stay", "label": "Stays for (ms, 0 = until closed)", "group": "Behaviour", "type": "number", "min": 0, "max": 10000, "step": 100, "default": 3200, "usageProp": "duration" },
+      { "prop": "offset", "label": "Gap from the bottom", "group": "Shape", "type": "number", "min": 0, "max": 120, "step": 2, "default": 24 },
+      { "prop": "size", "label": "Size", "group": "Shape", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+      { "prop": "accent", "label": "Accent", "group": "Colour", "type": "color", "default": "#3fa9ff" },
+      { "prop": "effects", "label": "Sparks and soft outline", "group": "Behaviour", "type": "boolean", "default": true },
+      { "prop": "sound", "label": "Sound", "group": "Sound", "type": "boolean", "default": true },
+      { "prop": "volume", "label": "Volume", "group": "Sound", "type": "number", "min": 0, "max": 1, "step": 0.05, "default": 0.3 }
+    ]
+  },
+  "agent": {
+    "family": "volt-kit",
+    "look": [
+      "dark"
+    ],
+    "notes": "Part of the volt-kit family (43 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

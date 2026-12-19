@@ -1,0 +1,44 @@
+/* Only what classes cannot say cleanly. Plain CSS, works with or without Tailwind. */
+/* A 1px ring: the padding box minus the content box */
+.volt-tags-ring {
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* Lit glow rising from the bottom edge, eased by hand over eleven stops */
+.volt-tags-glow {
+  background: radial-gradient(
+    74% 32% at 50% 100%,
+    var(--volt-glow) 0%,
+    color-mix(in srgb, var(--volt-glow) 95.6%, transparent) 10%,
+    color-mix(in srgb, var(--volt-glow) 83.5%, transparent) 20%,
+    color-mix(in srgb, var(--volt-glow) 66.7%, transparent) 30%,
+    color-mix(in srgb, var(--volt-glow) 48.7%, transparent) 40%,
+    color-mix(in srgb, var(--volt-glow) 32.5%, transparent) 50%,
+    color-mix(in srgb, var(--volt-glow) 19.8%, transparent) 60%,
+    color-mix(in srgb, var(--volt-glow) 11%, transparent) 70%,
+    color-mix(in srgb, var(--volt-glow) 5.6%, transparent) 80%,
+    color-mix(in srgb, var(--volt-glow) 2.2%, transparent) 90%,
+    transparent 100%
+  );
+}
+/* Edge light that follows the pointer over a chip */
+.volt-tags-pointer {
+  background: radial-gradient(
+    circle calc(var(--volt-tags-size) * 0.5) at var(--volt-tags-mx, 50%)
+      var(--volt-tags-my, 50%),
+    color-mix(in srgb, #fff 22%, transparent),
+    transparent 100%
+  );
+}
+/* A new chip pops up into place */
+@keyframes volt-tags-in {
+  0% {
+    opacity: 0;
+    transform: translateY(38%) scale(0.6);
+  }
+}

@@ -1,0 +1,53 @@
+/* Hero: the stage colour field, the workflow connectors and the marker and request to result choreography.
+   The stage gets .in from src/lib/reveal.ts through data-hero. */
+@layer components {
+  .hero-stage {
+    --field:
+      radial-gradient(40% 45% at 18% 16%, #f0e4be 0%, transparent 70%),
+      radial-gradient(45% 50% at 88% 28%, #c7c7a9 0%, transparent 72%),
+      radial-gradient(50% 45% at 22% 88%, #d3c48f 0%, transparent 70%),
+      radial-gradient(50% 50% at 80% 92%, #f0ebdc 0%, transparent 70%), #ddd7c0;
+  }
+
+  .hero-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 25px;
+    top: 100%;
+    width: 2px;
+    height: 8px;
+    background: var(--color-wire);
+  }
+
+  .anim .hero-mark {
+    background-size: 0% 100%;
+    animation: pv-mark 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.45s forwards;
+  }
+
+  .anim .hero-step {
+    opacity: 0.35;
+  }
+  .anim .hero-check {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  .anim .hero-result > * {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .anim .hero-stage.in .hero-step {
+    animation: pv-lit 0.35s ease forwards;
+    animation-delay: calc(0.5s + var(--i) * 0.5s);
+  }
+  .anim .hero-stage.in .hero-check {
+    animation: pv-pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+    animation-delay: calc(0.75s + var(--i) * 0.5s);
+  }
+  .anim .hero-stage.in .hero-result > * {
+    animation: pv-pop 0.45s ease forwards 2.75s;
+  }
+  .anim .hero-stage.in .hero-result > .hero-done {
+    animation: pv-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards 2.6s;
+  }
+}

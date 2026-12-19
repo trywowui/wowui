@@ -1,0 +1,52 @@
+/* Volt design tokens. Put the .volt class on a component's root, then use the tokens through
+   Tailwind classes such as bg-(--volt-well) or duration-(--volt-fade), or in plain CSS with var().
+   Plain CSS on purpose, so it works in any project, with or without Tailwind.
+   The base layer lets a component's own Tailwind classes win over these defaults (colour, box sizing). */
+@layer base {
+  .volt {
+    --volt-ink: #f8f8f8;
+    --volt-muted: #acb7be;
+    --volt-faint: #63696d;
+    --volt-well: #111111;
+    --volt-line: #333333;
+    /* Raised fills are a top to bottom gradient: --volt-fill into the state colour */
+    --volt-fill: #2f2f2f;
+    --volt-fill-rest: #262626;
+    --volt-fill-hover: #4a4a4a;
+    --volt-fill-active: #454545;
+    --volt-accent: #3fa9ff;
+    --volt-spark: #90d2ff;
+    --volt-glow: color-mix(in srgb, #ffffff 26%, transparent);
+    --volt-edge-1: linear-gradient(to bottom, color-mix(in srgb, #fff 8%, transparent), color-mix(in srgb, #fff 4%, transparent));
+    --volt-edge-2: linear-gradient(to bottom, color-mix(in srgb, #fff 2.72%, transparent), color-mix(in srgb, #fff 0.68%, transparent));
+
+    /* Radii at scale 1; components multiply them by their size scale */
+    --volt-radius: 12px;
+    --volt-radius-well: 22px;
+
+    --volt-press: 70ms;
+    --volt-fade: 220ms;
+    --volt-move: 352ms;
+    --volt-settle: 460ms;
+    --volt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --volt-pop: cubic-bezier(0.3, 1.25, 0.5, 1);
+    --volt-glide: cubic-bezier(0.45, 0, 0.15, 1);
+
+    color: var(--volt-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .volt *,
+  .volt *::before,
+  .volt *::after {
+    box-sizing: border-box;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .volt *,
+    .volt *::before,
+    .volt *::after {
+      transition-duration: 1ms !important;
+      transition-delay: 0s !important;
+      animation: none !important;
+    }
+  }
+}

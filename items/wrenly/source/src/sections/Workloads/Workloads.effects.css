@@ -1,0 +1,49 @@
+/* Workloads: pseudo-elements that utility classes cannot express cleanly. */
+@layer components {
+  /* Smaller studs for the 54px app tiles of the workflow cards */
+  .app-tile.wl-tile::before {
+    top: -5px;
+    width: 26px;
+    height: 8px;
+    background: radial-gradient(circle at 5px 5px, var(--tone) 3.6px, transparent 4px) 0 0 / 13px
+      8px repeat-x;
+  }
+
+  /* Gold underline of the tabs: a hint on hover, full width when selected */
+  .wl-tab::after {
+    content: '';
+    position: absolute;
+    inset: auto 10px -1px;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--color-brand);
+    transform: scaleX(0);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wl-tab:hover::after {
+    transform: scaleX(0.35);
+  }
+  .wl-tab[aria-selected='true']::after {
+    transform: none;
+  }
+
+  /* Gold connector from one workflow step to the next */
+  .wl-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 38px;
+    width: 3px;
+    height: 14px;
+    background: var(--color-brand);
+  }
+
+  @media (max-width: 480px) {
+    .wl-tab::after {
+      inset-inline: 6px;
+    }
+    .wl-step:not(:last-child)::after {
+      left: 36px;
+    }
+  }
+}

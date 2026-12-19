@@ -1,0 +1,38 @@
+{
+  "title": "Volt Accordion",
+  "slug": "volt-accordion",
+  "type": "component",
+  "category": "navigation",
+  "tags": ["animated", "interactive", "sound", "customisable"],
+  "tier": "free",
+  "description": "An accordion of raised rows in a soft well. Pressing a row dents the outline and crackles with sparks, the chevron springs over and the answer slides open while the text fades in. One row open at a time or several. Real buttons with aria-expanded, arrow keys between rows and soft Web Audio clicks.",
+  "main": "volt-accordion.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": ["volt-kit"],
+  "dependencies": {},
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "VoltAccordion",
+    "usageProps": "items={[{ value: \"box\", title: \"What comes in the box?\", content: \"The control and its styles.\" }, { value: \"keys\", title: \"Does it work with keys?\", content: \"Yes. Tab, arrows, Enter and Space.\" }]} defaultValue=\"box\" aria-label=\"Questions\"",
+    "controls": [
+      { "prop": "count", "label": "Rows", "group": "Content", "type": "number", "min": 1, "max": 4, "step": 1, "default": 3, "usage": false },
+      { "prop": "startOpen", "label": "First row starts open", "group": "Content", "type": "boolean", "default": true, "usage": false },
+      { "prop": "label", "label": "Label (for screen readers)", "group": "Content", "type": "text", "maxLength": 40, "default": "Questions", "usage": false },
+      { "prop": "multiple", "label": "Several open at once", "group": "Behaviour", "type": "boolean", "default": false, "usage": false },
+      { "prop": "width", "label": "Width (px)", "group": "Shape", "type": "number", "min": 240, "max": 560, "step": 10, "default": 338 },
+      { "prop": "size", "label": "Size", "group": "Shape", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+      { "prop": "accent", "label": "Spark colour", "group": "Colour", "type": "color", "default": "#3fa9ff" },
+      { "prop": "effects", "label": "Sparks and soft outline", "group": "Behaviour", "type": "boolean", "default": true },
+      { "prop": "sound", "label": "Sound", "group": "Sound", "type": "boolean", "default": true },
+      { "prop": "volume", "label": "Volume", "group": "Sound", "type": "number", "min": 0, "max": 1, "step": 0.05, "default": 0.3 }
+    ]
+  },
+  "agent": {
+    "family": "volt-kit",
+    "look": [
+      "dark"
+    ],
+    "notes": "Part of the volt-kit family (43 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

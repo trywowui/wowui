@@ -1,0 +1,53 @@
+@font-face {
+  font-family: "Ondaro Sans";
+  src: url("__WOWUI_ASSETS__/fonts/onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* The card rises in, the analysing card fades in, its spinner turns and each line rises */
+
+@keyframes oh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes oh-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes oh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes oh-line {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* The closed phone menu leaves focus once the panel has rolled up */
+
+@media (max-width: 991px) {
+  [data-menu="closed"] .oh-menu-inner {
+    visibility: hidden;
+    transition: visibility 0s 0.6s;
+  }
+}
+
+/* Reduced motion turns off every animation and transition; it must beat the state classes */
+
+@media (prefers-reduced-motion: reduce) {
+  .oh *,
+  .oh *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

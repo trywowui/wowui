@@ -1,0 +1,76 @@
+/* Only what classes cannot say cleanly. Plain CSS, works with or without Tailwind. */
+.volt-spinner-ring {
+  /* A 1px ring: the padding box minus the content box */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* Lit glow rising from the bottom edge, eased by hand over eleven stops */
+.volt-spinner-glow {
+  --glow: color-mix(in srgb, #ffffff 26%, transparent);
+  background: radial-gradient(
+    74% 32% at 50% 100%,
+    var(--glow) 0%,
+    color-mix(in srgb, var(--glow) 95.6%, transparent) 10%,
+    color-mix(in srgb, var(--glow) 83.5%, transparent) 20%,
+    color-mix(in srgb, var(--glow) 66.7%, transparent) 30%,
+    color-mix(in srgb, var(--glow) 48.7%, transparent) 40%,
+    color-mix(in srgb, var(--glow) 32.5%, transparent) 50%,
+    color-mix(in srgb, var(--glow) 19.8%, transparent) 60%,
+    color-mix(in srgb, var(--glow) 11%, transparent) 70%,
+    color-mix(in srgb, var(--glow) 5.6%, transparent) 80%,
+    color-mix(in srgb, var(--glow) 2.2%, transparent) 90%,
+    transparent 100%
+  );
+}
+/* The ring arc: its square conic sweep cut down to the groove's band */
+.volt-spinner-arc {
+  --cut: radial-gradient(
+    closest-side,
+    transparent calc(100% - var(--volt-spinner-thick) - 0.5px),
+    #000 calc(100% - var(--volt-spinner-thick)),
+    #000 calc(100% - 0.5px),
+    transparent
+  );
+  -webkit-mask-image: var(--cut);
+  mask-image: var(--cut);
+}
+
+@keyframes volt-spinner-run {
+  0% {
+    transform: translateX(-105%);
+  }
+  100% {
+    transform: translateX(225%);
+  }
+}
+@keyframes volt-spinner-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+/* Changes nothing visible; its iteration event marks each lap */
+@keyframes volt-spinner-beat {
+  to {
+    outline-offset: 0px;
+  }
+}
+/* Without motion the charge stays put and only pulses, so loading is still visible */
+@keyframes volt-spinner-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+/* Fades finish at once under reduced motion. The kit's theme.css is not used: its rule would also
+   stop the pulse above. */
+@media (prefers-reduced-motion: reduce) {
+  .volt-spinner *,
+  .volt-spinner *::before,
+  .volt-spinner *::after {
+    transition-duration: 1ms !important;
+  }
+}

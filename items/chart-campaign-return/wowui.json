@@ -1,0 +1,62 @@
+{
+  "title": "Campaign Return",
+  "slug": "chart-campaign-return",
+  "type": "chart",
+  "category": "heatmap",
+  "tags": ["marketing", "ecommerce", "analytics", "animated", "interactive", "light-dark", "customisable"],
+  "tier": "free",
+  "description": "A dot matrix heatmap of ad revenue against ad spend: the grid ripples in and lights column by column, a dashed marker and a counting tooltip follow the pointer, Week, Month and Year reflow the columns, and the legend toggles a series with the squares recolouring bottom up.",
+  "main": "campaign-return.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": ["chart-kit"],
+  "dependencies": {
+    "animejs": "4.5.0"
+  },
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "CampaignReturnChart",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "group": "Look",
+        "type": "select",
+        "options": ["auto", "light", "dark"],
+        "default": "auto",
+        "usage": false
+      },
+      {
+        "prop": "defaultPeriod",
+        "label": "Period",
+        "group": "Data",
+        "type": "select",
+        "options": ["year", "month", "week"],
+        "default": "year"
+      },
+      {
+        "prop": "showSpend",
+        "label": "Show ad spend",
+        "group": "Data",
+        "type": "boolean",
+        "default": true,
+        "usage": false
+      },
+      {
+        "prop": "currency",
+        "label": "Currency",
+        "group": "Data",
+        "type": "select",
+        "options": ["USD", "EUR", "GBP", "JPY"],
+        "default": "USD"
+      }
+    ]
+  },
+  "agent": {
+    "family": "chart-kit",
+    "look": [
+      "light-and-dark"
+    ],
+    "notes": "Part of the chart-kit family (62 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

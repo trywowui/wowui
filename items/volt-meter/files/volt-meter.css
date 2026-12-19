@@ -1,0 +1,75 @@
+/* Only what classes cannot say cleanly. Plain CSS, works with or without Tailwind. */
+/* A 1px ring: the padding box minus the content box */
+.volt-meter-ring {
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* Lit glow rising from the bottom edge, eased by hand over eleven stops */
+.volt-meter-glow {
+  background: radial-gradient(
+    74% 32% at 50% 100%,
+    var(--volt-glow) 0%,
+    color-mix(in srgb, var(--volt-glow) 95.6%, transparent) 10%,
+    color-mix(in srgb, var(--volt-glow) 83.5%, transparent) 20%,
+    color-mix(in srgb, var(--volt-glow) 66.7%, transparent) 30%,
+    color-mix(in srgb, var(--volt-glow) 48.7%, transparent) 40%,
+    color-mix(in srgb, var(--volt-glow) 32.5%, transparent) 50%,
+    color-mix(in srgb, var(--volt-glow) 19.8%, transparent) 60%,
+    color-mix(in srgb, var(--volt-glow) 11%, transparent) 70%,
+    color-mix(in srgb, var(--volt-glow) 5.6%, transparent) 80%,
+    color-mix(in srgb, var(--volt-glow) 2.2%, transparent) 90%,
+    transparent 100%
+  );
+}
+/* Edge light that follows the pointer over the tile */
+.volt-meter-pointer {
+  background: radial-gradient(
+    circle calc(var(--volt-meter-tile) * 0.5) at var(--volt-meter-mx, 50%)
+      var(--volt-meter-my, 50%),
+    color-mix(in srgb, #fff 22%, transparent),
+    transparent 100%
+  );
+}
+/* The charge line looks cut into the tile */
+.volt-meter-charge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.26),
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.1),
+    0 1px 0 rgb(255 255 255 / 0.07);
+  pointer-events: none;
+}
+/* Each digit column fades out at its top and bottom edge */
+.volt-meter-digit {
+  -webkit-mask-image: linear-gradient(
+    transparent 0.1em,
+    #000 0.3em calc(100% - 0.3em),
+    transparent calc(100% - 0.1em)
+  );
+  mask-image: linear-gradient(
+    transparent 0.1em,
+    #000 0.3em calc(100% - 0.3em),
+    transparent calc(100% - 0.1em)
+  );
+}
+/* A new place opens from nothing */
+@keyframes volt-meter-roll-in {
+  from {
+    opacity: 0;
+    width: 0;
+  }
+}
+/* Unknown progress: the tile sweeps from wall to wall */
+@keyframes volt-meter-wait {
+  to {
+    transform: translateX(calc(var(--volt-meter-w) - 100%));
+  }
+}

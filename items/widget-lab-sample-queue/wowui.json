@@ -1,0 +1,45 @@
+{
+  "title": "Sample Queue",
+  "slug": "widget-lab-sample-queue",
+  "type": "widget",
+  "category": "lab",
+  "tags": ["operations", "animated", "light-dark", "customisable"],
+  "tier": "free",
+  "description": "A LIMS test queue with analyst face, STAT flags and due times; the running assay fills and releases, the next sample starts, the late sterility read counts up in red, and the STAT filter re-sorts the rows.",
+  "main": "sample-queue.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "SampleQueueWidget",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "group": "Look",
+        "type": "select",
+        "options": [
+          "auto",
+          "light",
+          "dark"
+        ],
+        "default": "auto",
+        "usage": false
+      }
+    ]
+  },
+  "requires": [
+    "widget-kit"
+  ],
+  "dependencies": {
+    "@fluentui/react-icons": "2.0.341",
+    "motion": "12.43.0"
+  },
+  "agent": {
+    "family": "widget-kit",
+    "look": [
+      "light-and-dark"
+    ],
+    "notes": "Part of the widget-kit family (366 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

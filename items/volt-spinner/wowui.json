@@ -1,0 +1,35 @@
+{
+  "title": "Volt Spinner",
+  "slug": "volt-spinner",
+  "type": "component",
+  "category": "status-progress",
+  "tags": ["animated", "interactive", "customisable"],
+  "tier": "free",
+  "description": "A loading indicator with charge. In the run look an accent streak races along a groove and knocks the end of the well every lap with a little spray of sparks; in the ring look a lit arc circles and sheds sparks off its head. Set lap time and spark intensity, stop it with running. A status role for screen readers, paused while off screen, calm under reduced motion.",
+  "main": "volt-spinner.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": ["volt-kit"],
+  "dependencies": {},
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "VoltSpinner",
+    "controls": [
+      { "prop": "look", "label": "Look", "group": "Content", "type": "select", "options": ["run", "ring"], "default": "run", "usageProp": "variant" },
+      { "prop": "label", "label": "Label (for screen readers)", "group": "Content", "type": "text", "maxLength": 40, "default": "Loading", "usageProp": "aria-label" },
+      { "prop": "running", "label": "Running", "group": "Behaviour", "type": "boolean", "default": true },
+      { "prop": "lap", "label": "Seconds per lap", "group": "Behaviour", "type": "number", "min": 0.4, "max": 6, "step": 0.1, "default": 1.1 },
+      { "prop": "intensity", "label": "Sparks per lap", "group": "Behaviour", "type": "number", "min": 0, "max": 1, "step": 0.05, "default": 0.5 },
+      { "prop": "size", "label": "Size", "group": "Shape", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+      { "prop": "accent", "label": "Accent", "group": "Colour", "type": "color", "default": "#3fa9ff" },
+      { "prop": "effects", "label": "Sparks and soft outline", "group": "Behaviour", "type": "boolean", "default": true }
+    ]
+  },
+  "agent": {
+    "family": "volt-kit",
+    "look": [
+      "dark"
+    ],
+    "notes": "Part of the volt-kit family (43 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

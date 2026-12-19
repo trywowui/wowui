@@ -1,0 +1,386 @@
+/* Corvid Hero: what classes cannot say. Fonts, the long noise and shadow tokens, the menu panel layout, the crow's
+   hover, the badge sheen, the glass ribbon masks, the glassy window frame and every keyframe. Other layout and colour
+   live in the tsx files. */
+
+@font-face {
+  font-family: "Corvid Sans";
+  src: url("__WOWUI_ASSETS__/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Corvid Mono";
+  src: url("__WOWUI_ASSETS__/fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.corvid-hero {
+  --ch-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ch-sky-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* the header fill once the page scrolls: page colour at 94% over fine noise */
+  --ch-ground-fill:
+    linear-gradient(
+      color-mix(in srgb, var(--ch-ground) 94%, transparent),
+      color-mix(in srgb, var(--ch-ground) 94%, transparent)
+    ),
+    var(--ch-grain) var(--ch-ground);
+  --ch-raise-primary:
+    inset 0 1px 0 color-mix(in srgb, var(--ch-white) 20%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--ch-night) 40%, transparent),
+    0 1px 2px color-mix(in srgb, var(--ch-night) 16%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--ch-night) 24%, transparent);
+  --ch-raise-line:
+    inset 0 1px 0 var(--ch-white),
+    inset 0 0 0 1px color-mix(in srgb, var(--ch-ink) 10%, transparent),
+    0 1px 2px color-mix(in srgb, var(--ch-night) 6%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--ch-night) 8%, transparent);
+}
+
+/* Fonts, gutter and base type. The nav measures its first menu panel at mount, which reads these, and the WowUI
+   preview applies classes only after mount, so they live here with the panel rules below. */
+.corvid-hero {
+  --ch-font-system:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --ch-font-app: "Corvid Sans", ui-sans-serif, system-ui, sans-serif;
+  --ch-font-mono: "Corvid Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ch-gutter: 64px;
+  font-family: var(--ch-font-system);
+  font-size: 16px;
+  line-height: 1.5;
+}
+@media (width < 640px) {
+  .corvid-hero {
+    --ch-gutter: 24px;
+  }
+}
+
+/* Menu panels: everything that sets a panel's height (colours, motion and states are classes) */
+.corvid-hero-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+}
+.corvid-hero-panel-inner {
+  display: flex;
+  width: 100%;
+  max-width: calc(1280px + 2 * var(--ch-gutter));
+  margin: 0 auto;
+  padding: 32px var(--ch-gutter) 40px;
+}
+.corvid-hero-group {
+  position: relative;
+  flex: 0 1 384px;
+  min-width: 0;
+}
+.corvid-hero-group + .corvid-hero-group {
+  margin-left: 32px;
+  padding-left: 32px;
+}
+.corvid-hero-group ul {
+  margin: 0 -12px;
+  padding: 0;
+  list-style: none;
+}
+.corvid-hero-row .corvid-hero-group {
+  flex: auto;
+}
+.corvid-hero-row ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(240px, 384px));
+  gap: 32px;
+}
+.corvid-hero-label {
+  margin: 0 0 12px;
+  font-family: var(--ch-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.corvid-hero-item {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  padding: 8px 12px;
+}
+.corvid-hero-item-icon {
+  display: flex;
+}
+.corvid-hero-item-text {
+  display: grid;
+}
+.corvid-hero-item-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.corvid-hero-item-body {
+  font-size: 14px;
+  line-height: 20px;
+}
+.corvid-hero-feature {
+  position: relative;
+  display: flex;
+  flex: 0 0 352px;
+  flex-direction: column;
+  min-width: 0;
+  margin-left: auto;
+  padding-left: 32px;
+}
+.corvid-hero-feature-links {
+  align-items: flex-start;
+  gap: 16px;
+}
+.corvid-hero-box {
+  padding: 16px;
+  border-width: 1px;
+  border-style: solid;
+}
+.corvid-hero-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+.corvid-hero-news {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  width: 100%;
+}
+.corvid-hero-art {
+  display: block;
+  width: 288px;
+  max-width: 100%;
+  height: 200px;
+  margin-bottom: 16px;
+}
+.corvid-hero-art canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.corvid-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 12px;
+  font-family: var(--ch-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (width < 1024px) {
+  .corvid-hero-nav {
+    display: none;
+  }
+}
+@media (width < 1216px) {
+  .corvid-hero-feature {
+    display: none;
+  }
+}
+
+/* The crow rears back and flaps its wing on hover and keyboard focus */
+@media (prefers-reduced-motion: no-preference) {
+  .corvid-hero-home:focus-visible .corvid-hero-mark {
+    animation: ch-rear 0.64s cubic-bezier(0.33, 0, 0.2, 1);
+  }
+  .corvid-hero-home:focus-visible .corvid-hero-wing {
+    animation-name: ch-rear, ch-flap;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .corvid-hero-home:hover .corvid-hero-mark {
+      animation: ch-rear 0.64s cubic-bezier(0.33, 0, 0.2, 1);
+    }
+    .corvid-hero-home:hover .corvid-hero-wing {
+      animation-name: ch-flap;
+    }
+  }
+}
+
+/* Badge: a fluted strip of the glass colours sweeps across on hover */
+.corvid-hero-badge::before {
+  content: "";
+  position: absolute;
+  inset: -1px -60%;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(
+      105deg,
+      transparent 0 7px,
+      color-mix(in srgb, var(--ch-white) 75%, transparent) 7px 8px
+    ),
+    linear-gradient(
+      105deg,
+      var(--ch-glass-light) 38%,
+      var(--ch-glass-main) 47%,
+      var(--ch-glass-deep) 58%
+    );
+  mask-image: linear-gradient(
+    105deg,
+    transparent 30%,
+    #000 42%,
+    #000 56%,
+    transparent 68%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-45%);
+  transition:
+    opacity 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0s linear 0.15s;
+}
+.corvid-hero-badge:hover::before {
+  opacity: 0.6;
+  transform: translateX(45%);
+  transition:
+    opacity 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .corvid-hero-badge::before,
+  .corvid-hero-badge:hover::before {
+    transition: none;
+  }
+  .corvid-hero-badge:hover::before {
+    transform: none;
+  }
+}
+
+/* Glass ribbon: a blurred ridge, side fades, a bottom fade and a top left cut */
+.corvid-hero-glass {
+  --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cfilter id='s' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='18'/%3E%3C/filter%3E%3Cpath d='M0,516 L91,510 L143,492 L229,492 L334,444 L369,450 L443,369 L486,339 L571,327 L654,278 L760,240 L1000,209 L1000,1000 L0,1000 Z' filter='url(%23s)'/%3E%3C/svg%3E");
+  mask-image:
+    var(--edge), linear-gradient(0deg, transparent, #000 15%),
+    linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
+    radial-gradient(45% 35% at 0 0, transparent 50%, #000);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+
+/* Window frame: a glassy bezel, clearer and tinted by the ribbon on wide screens */
+@media (width > 768px) {
+  .corvid-hero-frame {
+    border-color: transparent;
+    background:
+      radial-gradient(
+          120% 80% at 0% 0%,
+          color-mix(in srgb, var(--ch-white) 80%, transparent),
+          transparent 40%
+        )
+        padding-box,
+      linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--ch-white) 56%, transparent),
+          color-mix(in srgb, var(--ch-white) 24%, transparent)
+        )
+        padding-box,
+      linear-gradient(
+          135deg,
+          var(--ch-white),
+          color-mix(in srgb, var(--ch-night) 20%, transparent) 28%,
+          color-mix(in srgb, var(--ch-night) 12%, transparent) 72%,
+          var(--ch-white)
+        )
+        border-box;
+    box-shadow:
+      inset 0 1px 0 var(--ch-white),
+      inset 1px 0 0 color-mix(in srgb, var(--ch-white) 72%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--ch-night) 8%, transparent),
+      inset 0 0 8px color-mix(in srgb, var(--ch-white) 64%, transparent),
+      0 32px 64px -32px color-mix(in srgb, var(--ch-night) 32%, transparent),
+      0 8px 24px -8px color-mix(in srgb, var(--ch-night) 12%, transparent);
+  }
+}
+@media (width > 1024px) {
+  .corvid-hero-frame {
+    border-color: color-mix(in srgb, var(--ch-white) 55%, transparent);
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--ch-white) 50%, transparent),
+      color-mix(in srgb, var(--ch-white) 12%, transparent) 45%,
+      color-mix(in srgb, var(--ch-white) 30%, transparent)
+    );
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--ch-white) 90%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--ch-white) 35%, transparent),
+      inset 0 -8px 24px
+        color-mix(in srgb, var(--ch-glass-main) 12%, transparent),
+      0 40px 80px -32px
+        color-mix(in srgb, var(--ch-glass-deep) 35%, var(--ch-night) 20%);
+  }
+}
+
+@keyframes ch-rear {
+  40% {
+    transform: rotate(-3deg);
+  }
+  72% {
+    transform: rotate(-0.4deg);
+  }
+}
+@keyframes ch-flap {
+  40% {
+    transform: rotate(-3deg) translateY(-1px) rotate(-14deg);
+  }
+  72% {
+    transform: rotate(-0.4deg) rotate(8deg);
+  }
+}
+@keyframes ch-fade {
+  from {
+    opacity: 0.01;
+  }
+}
+@keyframes ch-rise {
+  from {
+    opacity: 0.01;
+    filter: blur(12px);
+    transform: translateY(20%);
+  }
+}
+@keyframes ch-sharpen {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    translate: 0 var(--rise, 0);
+  }
+}
+@keyframes cm-pixel {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0.2;
+  }
+}
+@keyframes cm-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes cp-upload {
+  from {
+    transform: scaleX(0.04);
+  }
+}
+@keyframes cp-was {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes cp-now {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

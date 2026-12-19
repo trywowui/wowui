@@ -1,0 +1,64 @@
+@font-face {
+  font-family: "Merivane Sans";
+  src: url("__WOWUI_ASSETS__/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Merivane Display";
+  src: url("__WOWUI_ASSETS__/fonts/stack-sans-headline.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Brand tokens: override here, with the ink, glow and warm props, or with `style` */
+.merivane-navbar {
+  --mn-ink: #1a1814;
+  --mn-body: #545454;
+  --mn-muted: #616161;
+  --mn-glow: #b2e4ff;
+  --mn-warm: #e1ae51;
+  --mn-ring: var(--mn-ink);
+  --mn-sans: "Merivane Sans", system-ui, sans-serif;
+  --mn-display: "Merivane Display", "Merivane Sans", system-ui, sans-serif;
+  font-family: var(--mn-sans);
+}
+
+/* Main call to action: a blurred warm and cool glow rises behind the pill on hover */
+.merivane-navbar-glow {
+  position: relative;
+  display: inline-flex;
+}
+.merivane-navbar-glow::before {
+  content: "";
+  position: absolute;
+  inset: 5px -2px -7px;
+  border-radius: 44px;
+  background:
+    radial-gradient(35% 95% at 8% 42%, var(--mn-warm) 0%, transparent 72%),
+    radial-gradient(35% 95% at 30% 60%, var(--mn-glow) 0%, transparent 72%),
+    radial-gradient(35% 95% at 52% 44%, var(--mn-warm) 0%, transparent 72%),
+    radial-gradient(35% 95% at 74% 58%, var(--mn-glow) 0%, transparent 72%),
+    radial-gradient(38% 95% at 96% 46%, var(--mn-warm) 0%, transparent 72%),
+    linear-gradient(90deg, var(--mn-glow), var(--mn-warm), var(--mn-glow));
+  filter: blur(7px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.merivane-navbar-glow:hover::before {
+  opacity: 1;
+}
+.merivane-navbar-glow:hover > a {
+  box-shadow:
+    0 0 0 1px rgb(38 57 90 / 0.16),
+    0 5px 5px 0 rgb(38 57 91 / 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .merivane-navbar-glow::before {
+    transition: none;
+  }
+}

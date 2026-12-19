@@ -1,0 +1,45 @@
+{
+  "title": "Thermostat",
+  "slug": "widget-smart-home-thermostat",
+  "type": "widget",
+  "category": "smart-home",
+  "tags": ["operations", "animated", "interactive", "light-dark", "customisable"],
+  "tier": "free",
+  "description": "A thermostat dial whose ticks pulse between the room and the setpoint while it heats or cools; drag around the dial to set the target and tap the chip to switch Heat, Cool and Off.",
+  "main": "thermostat.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": [
+    "widget-kit"
+  ],
+  "dependencies": {
+    "@fluentui/react-icons": "2.0.341",
+    "motion": "12.43.0"
+  },
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "ThermostatWidget",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "group": "Look",
+        "type": "select",
+        "options": [
+          "auto",
+          "light",
+          "dark"
+        ],
+        "default": "auto",
+        "usage": false
+      }
+    ]
+  },
+  "agent": {
+    "family": "widget-kit",
+    "look": [
+      "light-and-dark"
+    ],
+    "notes": "Part of the widget-kit family (366 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

@@ -1,0 +1,10 @@
+/* Floating app tiles bob out of step with each other (motion allowed only) */
+.anim .close-tile {
+  animation: pv-bob 4.5s ease-in-out infinite;
+}
+.anim .close-tile:nth-child(2n) {
+  animation-delay: -1.5s;
+}
+.anim .close-tile:nth-child(3n) {
+  animation-delay: -3s;
+}

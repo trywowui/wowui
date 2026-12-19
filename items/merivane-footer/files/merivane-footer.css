@@ -1,0 +1,38 @@
+@font-face {
+  font-family: "Merivane Sans";
+  src: url("__WOWUI_ASSETS__/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Merivane Display";
+  src: url("__WOWUI_ASSETS__/fonts/stack-sans-headline.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Brand tokens: override here, with the ink, accent and paper props, or with `style` */
+.merivane-footer {
+  --mf-ink: #1a1814;
+  --mf-body: #545454;
+  --mf-icon: #44423e;
+  --mf-hint: #8b8986;
+  --mf-line: #e2e2e2;
+  --mf-accent: #6ac0ff;
+  --mf-paper: #fff;
+  --mf-sans: "Merivane Sans", system-ui, sans-serif;
+  --mf-display: "Merivane Display", "Merivane Sans", system-ui, sans-serif;
+  font-family: var(--mf-sans);
+}
+
+/* The wordmark darkens from 55 % as the card lifts away (--mf-reveal is set on scroll) */
+.merivane-footer-wordmark {
+  opacity: calc(0.55 + 0.45 * var(--mf-reveal, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .merivane-footer-wordmark {
+    opacity: 1;
+  }
+}

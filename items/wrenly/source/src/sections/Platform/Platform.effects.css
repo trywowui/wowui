@@ -1,0 +1,84 @@
+/* Platform: what utilities cannot say cleanly. Staged entrances of the product windows, the stage field
+   override and the connector lines of the Loom workflow canvas. */
+
+/* Stage: the colour field fills the box without blur (overrides .stage-field). */
+.plat-stage::before {
+  inset: 0;
+  filter: none;
+}
+.plat-sky {
+  background: #d0e2ff;
+  --field: radial-gradient(120% 90% at 0% 0%, #eff5ff 0%, #d0e2ff 55%, #b6d2ff 100%);
+}
+.plat-gold {
+  background: #f5e29e;
+  --field: radial-gradient(120% 90% at 0% 0%, #fcf6e0 0%, #f5e29e 55%, #eace66 100%);
+}
+
+/* Window parts wait hidden until their panel is on, then enter one after another (--delay). */
+.anim .plat-panel:not(.plat-on) .plat-in {
+  opacity: 0;
+}
+.anim .plat-on .plat-in {
+  animation: pv-in var(--dur, 0.5s) ease both var(--delay, 0s);
+}
+.anim .plat-on .plat-pop {
+  animation: pv-pop-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both var(--delay, 0s);
+}
+
+/* Workflow connectors: a wire into each node, a fork into the two branches and a merge out of them. */
+.plat-flow > .plat-node + .plat-node::before,
+.plat-flow > .plat-split::before,
+.plat-flow > .plat-split + .plat-node::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  background: var(--color-wire);
+}
+.plat-flow > .plat-split::before {
+  top: -28px;
+  height: 14px;
+}
+.plat-flow > .plat-split + .plat-node::before {
+  top: -14px;
+  height: 14px;
+}
+.plat-split > .plat-node::before,
+.plat-split > .plat-node::after {
+  content: '';
+  position: absolute;
+  height: 14px;
+  border: 0 solid var(--color-wire);
+}
+.plat-split > .plat-node::before {
+  top: -14px;
+  border-top-width: 2px;
+}
+.plat-split > .plat-node::after {
+  bottom: -14px;
+  border-bottom-width: 2px;
+}
+.plat-split > .plat-node:first-child::before,
+.plat-split > .plat-node:first-child::after {
+  left: calc(50% - 1px);
+  right: -6px;
+  border-left-width: 2px;
+  border-radius: 10px 0 0 0;
+}
+.plat-split > .plat-node:first-child::after {
+  border-radius: 0 0 0 10px;
+}
+.plat-split > .plat-node:last-child::before,
+.plat-split > .plat-node:last-child::after {
+  left: -6px;
+  right: calc(50% - 1px);
+  border-right-width: 2px;
+  border-radius: 0 10px 0 0;
+}
+.plat-split > .plat-node:last-child::after {
+  border-radius: 0 0 10px 0;
+}

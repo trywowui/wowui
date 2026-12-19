@@ -1,0 +1,16 @@
+{
+  "title": "Chart kit",
+  "slug": "chart-kit",
+  "type": "kit",
+  "tier": "free",
+  "description": "Shared code for every WowUI chart card: one ten colour palette with light and dark values (chart-kit.css, re-theme every chart in one place), the card, ChartTheme, the entrance and count-up animations, number formatting, line, area, ring and axis geometry, and the themed parts (button, menu, segmented control, tabs, tooltips, legend swatches, change badges, icon tiles). Installed once to components/wowui/chart-kit and imported by each chart with a relative path.",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "dependencies": {
+    "animejs": "4.5.0",
+    "radix-ui": "1.8.1",
+    "lucide-react": "1.83.0",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.6.0"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Door Status",
+  "slug": "widget-security-door-board",
+  "type": "widget",
+  "category": "security",
+  "tags": ["operations", "animated", "interactive", "light-dark", "customisable"],
+  "tier": "free",
+  "description": "A door board with Locked, Unlocked, Held and Forced states; the forced door pulses until you tap and confirm a reset, the held timer counts up toward red, and badge reads land live with face cardholders.",
+  "main": "door-board.tsx",
+  "entry": "demo.tsx",
+  "styling": "tailwind",
+  "requires": [
+    "widget-kit"
+  ],
+  "dependencies": {
+    "@fluentui/react-icons": "2.0.341",
+    "motion": "12.43.0"
+  },
+  "customize": {
+    "entry": "customize.tsx",
+    "component": "DoorBoardWidget",
+    "controls": [
+      {
+        "prop": "theme",
+        "label": "Theme",
+        "group": "Look",
+        "type": "select",
+        "options": [
+          "auto",
+          "light",
+          "dark"
+        ],
+        "default": "auto",
+        "usage": false
+      }
+    ]
+  },
+  "agent": {
+    "family": "widget-kit",
+    "look": [
+      "light-and-dark"
+    ],
+    "notes": "Part of the widget-kit family (366 pieces): every piece shares one set of tokens, so any mix of them matches."
+  }
+}

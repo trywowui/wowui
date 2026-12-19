@@ -1,0 +1,100 @@
+/* Only what classes cannot say cleanly. Plain CSS, works with or without Tailwind. */
+/* A 1px ring: the padding box minus the content box */
+.volt-toast-ring {
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* Lit glow rising from the bottom edge, eased by hand over eleven stops */
+.volt-toast-glow {
+  --glow: color-mix(in srgb, #ffffff 26%, transparent);
+  background: radial-gradient(
+    74% 32% at 50% 100%,
+    var(--glow) 0%,
+    color-mix(in srgb, var(--glow) 95.6%, transparent) 10%,
+    color-mix(in srgb, var(--glow) 83.5%, transparent) 20%,
+    color-mix(in srgb, var(--glow) 66.7%, transparent) 30%,
+    color-mix(in srgb, var(--glow) 48.7%, transparent) 40%,
+    color-mix(in srgb, var(--glow) 32.5%, transparent) 50%,
+    color-mix(in srgb, var(--glow) 19.8%, transparent) 60%,
+    color-mix(in srgb, var(--glow) 11%, transparent) 70%,
+    color-mix(in srgb, var(--glow) 5.6%, transparent) 80%,
+    color-mix(in srgb, var(--glow) 2.2%, transparent) 90%,
+    transparent 100%
+  );
+}
+/* Edge light that follows the pointer over the key */
+.volt-toast-pointer {
+  background: radial-gradient(
+    circle calc(var(--volt-toast-size) * 0.5) at var(--volt-toast-mx, 50%)
+      var(--volt-toast-my, 50%),
+    color-mix(in srgb, #fff 22%, transparent),
+    transparent 100%
+  );
+}
+/* The info lamp's glow, two soft halos in the accent */
+.volt-toast-lamp {
+  box-shadow:
+    0 0 calc(7px * var(--volt-toast-s))
+      color-mix(in srgb, var(--volt-toast-accent) 75%, transparent),
+    0 0 calc(18px * var(--volt-toast-s))
+      color-mix(in srgb, var(--volt-toast-accent) 35%, transparent);
+}
+/* The countdown ring's glow */
+.volt-toast-clock-left {
+  filter: drop-shadow(
+    0 0 calc(4px * var(--volt-toast-s))
+      color-mix(in srgb, var(--volt-toast-accent) 80%, transparent)
+  );
+}
+
+@keyframes volt-toast-draw {
+  from {
+    stroke-dashoffset: 1px;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* The lamp flickers on like a fluorescent tube */
+@keyframes volt-toast-catch {
+  0% {
+    opacity: 0.1;
+  }
+  10% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.15;
+  }
+  31% {
+    opacity: 0.9;
+  }
+  39% {
+    opacity: 0.3;
+  }
+  54%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes volt-toast-unwind {
+  to {
+    stroke-dashoffset: 1px;
+  }
+}
+
+/* Motion finishes at once under reduced motion, except the countdown ring: it is the timer the user
+   sees. The kit's theme.css is not used because its rule would stop the ring too. */
+@media (prefers-reduced-motion: reduce) {
+  .volt-toast-root *:not(.volt-toast-clock-left),
+  .volt-toast-root *::before,
+  .volt-toast-root *::after {
+    transition-duration: 1ms !important;
+    animation: none !important;
+  }
+}
