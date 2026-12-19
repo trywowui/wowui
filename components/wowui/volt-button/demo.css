@@ -1,0 +1,7 @@
+/* Demo only: the font the stage shows the labels in */
+@font-face {
+  font-family: "Geist";
+  src: url("/assets/volt-button/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}

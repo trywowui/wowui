@@ -1,0 +1,23 @@
+name: Close pull requests
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: pr.number,
+              body: "Thanks! This repository is generated from WowUI's source on every release, so pull requests cannot be merged here. Please open an issue instead and we will fix it at the source.",
+            })
+            await github.rest.pulls.update({ ...context.repo, pull_number: pr.number, state: "closed" })

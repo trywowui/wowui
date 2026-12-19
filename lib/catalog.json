@@ -1,0 +1,1067 @@
+{
+  "items": [
+    {
+      "slug": "chart-campaign-return",
+      "type": "chart",
+      "title": "Campaign Return",
+      "description": "A dot matrix heatmap of ad revenue against ad spend: the grid ripples in and lights column by column, a dashed marker and a counting tooltip follow the pointer, Week, Month and Year reflow the columns, and the legend toggles a series with the squares recolouring bottom up.",
+      "category": "heatmap",
+      "main": "campaign-return",
+      "poster": true,
+      "requires": [
+        "chart-kit"
+      ],
+      "dependencies": {
+        "animejs": "4.5.0"
+      }
+    },
+    {
+      "slug": "chart-cloud-spend",
+      "type": "chart",
+      "title": "Cloud Spend",
+      "description": "A donut of cloud spend by service against the period's budget, what is left hatched. Segments sweep round with glowing cores, point at one to pop it out and read it in the middle, and switch Week, Month or Year to turn every segment to its new size.",
+      "category": "pie-donut",
+      "main": "cloud-spend",
+      "poster": true,
+      "requires": [
+        "chart-kit"
+      ],
+      "dependencies": {
+        "animejs": "4.5.0"
+      }
+    },
+    {
+      "slug": "chart-daily-active-users",
+      "type": "chart",
+      "title": "Daily Active Users",
+      "description": "Daily active users this year against last year: a line over a soft area and a grey line for the year before, with a capped dashed cursor, a marker on each line and a tooltip with both counts and the difference. Scrub or use the arrow keys and the cursor rides along the lines while the numbers count.",
+      "category": "area",
+      "main": "daily-active-users",
+      "poster": true,
+      "requires": [
+        "chart-kit"
+      ],
+      "dependencies": {
+        "animejs": "4.5.0"
+      }
+    },
+    {
+      "slug": "chart-email-performance",
+      "type": "chart",
+      "title": "Email Performance",
+      "description": "A month of email campaign figures in tiles with counting changes, over a daily panel that shows one day: email revenue and open rate as bars over their pale goals on two axes, split by a dashed marker. Hover a bar for its tooltip, swipe or use the arrow keys to step through days as the pair slides and morphs, and refresh to jump back to today.",
+      "category": "combo",
+      "main": "email-performance",
+      "poster": true,
+      "requires": [
+        "chart-kit"
+      ],
+      "dependencies": {
+        "animejs": "4.5.0"
+      }
+    },
+    {
+      "slug": "chart-latency-band",
+      "type": "chart",
+      "title": "Latency Band",
+      "description": "An API's response time against its alert band: a glowing line with a pulsing latest reading, the band you can drag or step from two cards, and request volume by response time as bars on the side. Switch p95 or p50 and Week, Month or Year, zoom the axis, and everything morphs while the values count.",
+      "category": "range-scatter",
+      "main": "latency-band",
+      "poster": true,
+      "requires": [
+        "chart-kit"
+      ],
+      "dependencies": {
+        "animejs": "4.5.0"
+      }
+    },
+    {
+      "slug": "chart-new-mrr",
+      "type": "chart",
+      "title": "New MRR",
+      "description": "Daily new MRR as hatched bars on a dashed grid under the period's total. Hover or use the arrow keys to move a glowing column and a counting tooltip from day to day; the bars grow one after another on entrance and morph when the data changes.",
+      "category": "bar",
+      "main": "new-mrr",
+      "poster": true,
+      "requires": [
+        "chart-kit"
+      ],
+      "dependencies": {
+        "animejs": "4.5.0"
+      }
+    },
+    {
+      "slug": "chart-new-signups",
+      "type": "chart",
+      "title": "New Signups",
+      "description": "Today's signups with a change badge, a row per acquisition channel, and tonight against last night as a glowing line over a grey one. Scrub the evening and the markers ride along the lines with a counting tooltip; toggle a line in the legend to rescale the axis and morph the other.",
+      "category": "line",
+      "main": "new-signups",
+      "poster": true,
+      "requires": [
+        "chart-kit"
+      ],
+      "dependencies": {
+        "animejs": "4.5.0"
+      }
+    },
+    {
+      "slug": "chart-sales-quota",
+      "type": "chart",
+      "title": "Quota Attainment",
+      "description": "A segmented half-ring gauge of closed won against quota: the segments rise out of the ring one by one and the closed share lights along a warm ramp. Drag across the gauge to read each milestone and what is left to close, or switch the period to light or drain segments.",
+      "category": "radial-gauge",
+      "main": "sales-quota",
+      "poster": true,
+      "requires": [
+        "chart-kit"
+      ],
+      "dependencies": {
+        "animejs": "4.5.0"
+      }
+    },
+    {
+      "slug": "corvid-hero",
+      "type": "block",
+      "title": "Corvid Hero",
+      "description": "Product hero for a developer tool: words blur up one by one, a fluted glass colour ribbon drifts behind a glassy app window and phone, with a sticky header, sliding mega menu and a phone drawer.",
+      "category": "hero",
+      "main": "corvid-hero",
+      "poster": true,
+      "requires": [],
+      "dependencies": {}
+    },
+    {
+      "slug": "glimmo-pricing",
+      "type": "block",
+      "title": "Glimmo Pricing",
+      "description": "Four plan pricing on aligned subgrid cards: a monthly or yearly switch rolls every price to its new value, size tiles retune sparks, estimates and savings with the same count up, and the headline scrambles into coloured symbols around the cursor.",
+      "category": "pricing",
+      "main": "glimmo-pricing",
+      "poster": true,
+      "requires": [],
+      "dependencies": {}
+    },
+    {
+      "slug": "merivane-footer",
+      "type": "block",
+      "title": "Merivane Footer",
+      "description": "A light SaaS footer on a white card with a hairline ring and soft rounded base. As you reach the end of the page the card lifts away to uncover a giant Merivane wordmark pinned underneath, which deepens from a pale grey to full ink as it comes into view. Four link columns, a pill newsletter form that confirms with a blue check, legal links, social icons and a small hosting line with a flag.",
+      "category": "footer",
+      "main": "merivane-footer",
+      "poster": true,
+      "requires": [],
+      "dependencies": {}
+    },
+    {
+      "slug": "merivane-navbar",
+      "type": "block",
+      "title": "Merivane Navbar",
+      "description": "A light SaaS header that floats clear over a dark hero, then on scroll glides into a frosted white pill with a soft ring and a 5px blur. Dropdown panels drop in under Products, Resources and Company with a turning chevron, the main call to action lights a warm and cool glow on hover, and phones get a full screen menu that fades in with accordion groups sliding open.",
+      "category": "navbar",
+      "main": "merivane-navbar",
+      "poster": true,
+      "requires": [],
+      "dependencies": {}
+    },
+    {
+      "slug": "ondaro-hero",
+      "type": "block",
+      "title": "Ondaro Hero",
+      "description": "SaaS hero inside a fixed paper frame with a nav notched into its top edge: hide on scroll nav, hover dropdown, a rolling phone menu, a lead form that validates and turns into a live analysing card, and a featured podcast player strip.",
+      "category": "hero",
+      "main": "ondaro-hero",
+      "poster": true,
+      "requires": [],
+      "dependencies": {
+        "lenis": "1.3.30"
+      }
+    },
+    {
+      "slug": "parlo-pricing",
+      "type": "block",
+      "title": "Parlo Pricing",
+      "description": "Single plan pricing with live add-on switches: flip one and the price slides to its new total, the card and a ring of 3D SVG icons spring in around it, and an FAQ accordion opens on a spring below.",
+      "category": "pricing",
+      "main": "parlo-pricing",
+      "poster": true,
+      "requires": [],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-accordion",
+      "type": "component",
+      "title": "Volt Accordion",
+      "description": "An accordion of raised rows in a soft well. Pressing a row dents the outline and crackles with sparks, the chevron springs over and the answer slides open while the text fades in. One row open at a time or several. Real buttons with aria-expanded, arrow keys between rows and soft Web Audio clicks.",
+      "category": "navigation",
+      "main": "volt-accordion",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-button",
+      "type": "component",
+      "title": "Volt Button",
+      "description": "A lit main button with a quiet second one beside it, each sitting in its own soft well. Pressing squeezes the tile evenly and crackles with sparks while held; letting go fires a jolt, and the lit button also throws sparks out of both sides of its well with a bright chime. The quiet one flashes lit for a moment with a softer note. Real buttons with full keyboard use.",
+      "category": "buttons",
+      "main": "volt-button",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-checkbox",
+      "type": "component",
+      "title": "Volt Checkbox",
+      "description": "A checkbox that feels like a key. The box sits in a small soft well that dents when pressed, sparks crackle around it, the tick draws itself in and each box in a list chimes its own note. Supports a mixed state. Real checkbox role with Space and Enter.",
+      "category": "selection-toggles",
+      "main": "volt-checkbox",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-copy",
+      "type": "component",
+      "title": "Volt Copy",
+      "description": "A value with a copy tile beside it, both in one soft well. Pressing the tile crackles with sparks and dents the outline; releasing copies the value, lights the tile, draws a check mark, rolls the text to Copied and chimes, then rolls back. Good for invite codes, keys and links, with an optional monospaced look and a spoken status.",
+      "category": "buttons",
+      "main": "volt-copy",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-dropdown",
+      "type": "component",
+      "title": "Volt Dropdown",
+      "description": "A select built from raised tiles. The current choice rolls into place in the button, the chevron flips on a spring, and the menu drops in as a second soft well of rows with a drawn tick on the current one. Click to open and click a row, or press, slide onto a row and release in one move. Full listbox keyboard use and Web Audio clicks.",
+      "category": "overlays",
+      "main": "volt-dropdown",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-field",
+      "type": "component",
+      "title": "Volt Field",
+      "description": "A text field set in a raised tile inside a dark well. Focus lights the tile and a thin rim; every key taps the soft outline under the caret with a small tick and a spark, deleting gives a lower tick, Enter flashes the tile with a chime, and a round clear button springs in once there is text. A real input with a label.",
+      "category": "inputs-forms",
+      "main": "volt-field",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-meter",
+      "type": "component",
+      "title": "Volt Meter",
+      "description": "A progress meter where the tile itself grows across the well, carrying a glowing charge line and a rolling percentage. It fills in steps when it scrolls into view, each step ticking and spraying a few sparks, and bursts at 100%. Waiting sweeps back and forth, a failure greys out and shakes. Press it to refill.",
+      "category": "status-progress",
+      "main": "volt-meter",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-radio",
+      "type": "component",
+      "title": "Volt Radio",
+      "description": "Radio buttons made of round keys in soft wells. The chosen key lights a small lamp that flickers on, pressing dents the well and crackles with sparks, and every option chimes its own note. Real radio group with roving focus and arrow keys.",
+      "category": "selection-toggles",
+      "main": "volt-radio",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-segmented",
+      "type": "component",
+      "title": "Volt Segmented",
+      "description": "A segmented control with a raised tile that springs between options, stretching as it travels, while a faint ghost follows the pointer and a light rides the edge of the well. Press dents the outline and crackles, drag across to sweep. Real radio group with arrows, Home and End.",
+      "category": "selection-toggles",
+      "main": "volt-segmented",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-spinner",
+      "type": "component",
+      "title": "Volt Spinner",
+      "description": "A loading indicator with charge. In the run look an accent streak races along a groove and knocks the end of the well every lap with a little spray of sparks; in the ring look a lit arc circles and sheds sparks off its head. Set lap time and spark intensity, stop it with running. A status role for screen readers, paused while off screen, calm under reduced motion.",
+      "category": "status-progress",
+      "main": "volt-spinner",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-status",
+      "type": "component",
+      "title": "Volt Status",
+      "description": "A presence chip that cycles Online, Busy, Away and Offline. The name rolls to the next state, a small corner lamp catches light, blinks twice for Busy, breathes for Away and goes dark when Offline. Pressing it throws sparks and dents the well. A real button with a polite live region and soft Web Audio notes.",
+      "category": "badges-labels",
+      "main": "volt-status",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-tabs",
+      "type": "component",
+      "title": "Volt Tabs",
+      "description": "Tabs on a raised tile that springs from tab to tab and stretches as it travels, over a panel whose content slides in from the side you are heading to. A faint ghost follows the pointer, a light rides the edge of the well, pressing dents the outline and crackles. Real tablist with arrow keys, Home and End, and soft Web Audio clicks.",
+      "category": "navigation",
+      "main": "volt-tabs",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-tags",
+      "type": "component",
+      "title": "Volt Tags",
+      "description": "A tag input in a soft dark well. Type and press Enter or a comma to add a tag: it pops in as a raised chip with a chime and a small jolt, the well grows smoothly when chips wrap to a new line, duplicates and the limit answer with a knock, and Backspace or the round cross removes one. A real labelled input with keyboard first behaviour.",
+      "category": "inputs-forms",
+      "main": "volt-tags",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-toast",
+      "type": "component",
+      "title": "Volt Toast",
+      "description": "A toast with a spark. Press the key and a pill slides up from the bottom of the window on a spring, its mark draws itself, the outline dents and sparks fly off both ends with a chime. A glowing ring around the close button counts down and pauses while you hover. Polite live region, real buttons and soft Web Audio clicks.",
+      "category": "feedback",
+      "main": "volt-toast",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "volt-toggle",
+      "type": "component",
+      "title": "Volt Toggle",
+      "description": "A switch with weight. The thumb rides a spring, can be dragged or flicked, rebounds off the ends with a knock, throws sparks when pressed and lights a small lamp when on. The outline dents where you press it. Real switch role, full keyboard use and soft Web Audio clicks.",
+      "category": "selection-toggles",
+      "main": "volt-toggle",
+      "poster": true,
+      "requires": [
+        "volt-kit"
+      ],
+      "dependencies": {}
+    },
+    {
+      "slug": "widget-agriculture-soil-moisture",
+      "type": "widget",
+      "title": "Soil Moisture",
+      "description": "A week of volumetric water content at 10, 30 or 60 cm between the refill and full lines; the trace draws in, the latest reading ripples and you can scrub any hour.",
+      "category": "agriculture",
+      "main": "soil-moisture",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0",
+        "recharts": "3.10.1"
+      }
+    },
+    {
+      "slug": "widget-airport-departures-board",
+      "type": "widget",
+      "title": "Departures Board",
+      "description": "A dense flight board for departures or arrivals where the top flight flips through its statuses split-flap style and rolls off as the next moves up; hover a row for TOBT, TSAT, aircraft and stand.",
+      "category": "airport",
+      "main": "departures-board",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-building-floor-comfort",
+      "type": "widget",
+      "title": "Floor Comfort Map",
+      "description": "A floor plan with zones tinted by temperature or CO₂; readings drift live, the crowded boardroom pulses a CO₂ alarm, and hovering a zone fills the hero with its values and face occupants.",
+      "category": "building",
+      "main": "floor-comfort",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-car-rental-fleet-availability",
+      "type": "widget",
+      "title": "Fleet Availability",
+      "description": "Stacked status bars for every branch that shift live as cars come and go; tap a branch to roll its free cars into the hero.",
+      "category": "car-rental",
+      "main": "fleet-availability",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-data-center-pue",
+      "type": "widget",
+      "title": "PUE",
+      "description": "Power usage effectiveness on a half gauge that counts down from 2.00 to the live value; hover the load bar to split facility power into IT, cooling and losses.",
+      "category": "data-center",
+      "main": "pue",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-ecommerce-live-sales",
+      "type": "widget",
+      "title": "Live Sales",
+      "description": "Today's revenue that ticks up with every order: digits roll, a +$ chip drops in, the current hour's bar grows and a soft glow breathes.",
+      "category": "ecommerce",
+      "main": "live-sales",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-elevators-bank-status",
+      "type": "widget",
+      "title": "Bank Status",
+      "description": "Every car in the bank with live floor, load, trips-per-hour sparkline and status, P3 out of service; hover a row to swap in its door-cycle health.",
+      "category": "elevators",
+      "main": "bank-status",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-energy-solar-forecast",
+      "type": "widget",
+      "title": "Solar vs Forecast",
+      "description": "A solar plant's output traced against its day-ahead P50 line and P10–P90 band, with the cloud-driven stretch under P10 drawn in amber; scrub any 15-minute interval to read it in the hero.",
+      "category": "energy",
+      "main": "solar-forecast",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "recharts": "3.10.1"
+      }
+    },
+    {
+      "slug": "widget-ev-charging-live-session",
+      "type": "widget",
+      "title": "Live Session",
+      "description": "A DC session's SoC ring, kW, time to limit, kWh and cost over the car's taper curve; the dot rides the curve as it slows past 80 %, drops to zero when the car stops at its limit and starts the idle-fee countdown, and you can scrub the curve or raise the limit to resume.",
+      "category": "ev-charging",
+      "main": "live-session",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-factory-oee-ring",
+      "type": "widget",
+      "title": "OEE Rings",
+      "description": "Availability, performance and quality as three rings that multiply to the line's OEE; they sweep in one after another, and tapping pages through lines while any factor below its target turns amber.",
+      "category": "factory",
+      "main": "oee-ring",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-finance-account-balance",
+      "type": "widget",
+      "title": "Account Balance",
+      "description": "A checking balance beside a mini debit card that rolls up on entrance; tap to blur it behind privacy dots and tap again to reveal it.",
+      "category": "finance",
+      "main": "account-balance",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-fire-safety-active-alarms",
+      "type": "widget",
+      "title": "Fire Alarm Panel",
+      "description": "A fire panel's event queue with Acknowledge, Silence and a two-step Reset; unacknowledged events flash and the sounder icon pulses until silenced, Reset asks to confirm and clears the alarm while the ground fault stays, and a new alarm arrives soon after.",
+      "category": "fire-safety",
+      "main": "active-alarms",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-fitness-activity-rings",
+      "type": "widget",
+      "title": "Activity Rings",
+      "description": "Move, Exercise and Stand rings spring closed on load; tap to flip to the week, where a missed Thursday broke the streak.",
+      "category": "fitness",
+      "main": "activity-rings",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-healthcare-heart-rate",
+      "type": "widget",
+      "title": "Heart Rate",
+      "description": "Live BPM over a scrolling ECG trace, the heart icon beating at the live rate.",
+      "category": "healthcare",
+      "main": "heart-rate",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-hospitality-occupancy",
+      "type": "widget",
+      "title": "Occupancy",
+      "description": "Rooms sold tonight as a ring; tap to page through tomorrow and the weekend, the ring and digits follow.",
+      "category": "hospitality",
+      "main": "occupancy",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-hotel-desk-todays-movement",
+      "type": "widget",
+      "title": "Today's Movement",
+      "description": "Arriving, departing and in-house guests as one three-part bar whose segments morph and counts roll as guests check in and out live; tap a segment to see its next three guests.",
+      "category": "hotel-desk",
+      "main": "todays-movement",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-hotel-house-guest-requests",
+      "type": "widget",
+      "title": "Guest Requests",
+      "description": "Open guest requests as a notification stack with a live SLA ring that turns orange, then red past twenty minutes; swipe or tap Done to clear the top card, the next one rises and new requests slide in at the back.",
+      "category": "hotel-house",
+      "main": "guest-requests",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-hotel-revenue-week-occupancy",
+      "type": "widget",
+      "title": "Week Occupancy",
+      "description": "One rail per room type grows to this ISO week's occupancy, colored blue, orange, volcano or red as it fills; switch weeks, or tap a rail to see its seven nights as filling dots.",
+      "category": "hotel-revenue",
+      "main": "week-occupancy",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-hr-whos-out",
+      "type": "widget",
+      "title": "Who's Out",
+      "description": "Everyone out today as faces with a reason dot; tap to page through tomorrow and Friday as the faces pop in and the count rolls.",
+      "category": "hr",
+      "main": "whos-out",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-in-car-climate",
+      "type": "widget",
+      "title": "Climate",
+      "description": "Cabin climate for the driver's profile with a set point the cabin creeps toward, a spinning fan ring and seat heat you tap to cycle, and defrost that wipes amber then red.",
+      "category": "in-car",
+      "main": "climate",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-lab-sample-queue",
+      "type": "widget",
+      "title": "Sample Queue",
+      "description": "A LIMS test queue with analyst face, STAT flags and due times; the running assay fills and releases, the next sample starts, the late sterility read counts up in red, and the STAT filter re-sorts the rows.",
+      "category": "lab",
+      "main": "sample-queue",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-logistics-shipment",
+      "type": "widget",
+      "title": "Shipment",
+      "description": "A delivery track whose stops light up as the truck rides its leading edge, with the courier one tap away.",
+      "category": "logistics",
+      "main": "shipment",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-maritime-eta-board",
+      "type": "widget",
+      "title": "Vessel Arrivals",
+      "description": "Inbound ships with AIS speed sparklines and ETA against plan, rolling as each AIS report lands; sort by ETA or delay and hover a row for IMO, LOA, draft and distance to pilot.",
+      "category": "maritime",
+      "main": "eta-board",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-marketing-campaigns",
+      "type": "widget",
+      "title": "Campaigns",
+      "description": "Active ad campaigns with spend, CTR, a 7-day ROAS sparkline and a ROAS pill, one of them losing money; ROAS or Spend re-sorts the rows as they slide.",
+      "category": "marketing",
+      "main": "campaigns",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-mining-stockpile",
+      "type": "widget",
+      "title": "Stockpile",
+      "description": "A stockpile in cross-section with ore falling from the stacker and feeders drawing it down, tonnage and hours of cover ticking live; low cover turns the pile orange, and a tap morphs to the next pile.",
+      "category": "mining",
+      "main": "stockpile",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-network-site-latency",
+      "type": "widget",
+      "title": "Site Latency",
+      "description": "Twenty-four hours of round-trip time from five sites to HQ as a heatmap; cells sweep in, the current hour flashes on each live update, SLA breaches burn amber and red, and hovering reads any site and hour.",
+      "category": "network",
+      "main": "site-latency",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-oil-gas-tank-gauge",
+      "type": "widget",
+      "title": "Tank Gauge",
+      "description": "A floating-roof tank on a receipt, with level, volume and time to high-high read against API 2350 ticks; the product and roof rise live, and tapping switches between US and SI units.",
+      "category": "oil-gas",
+      "main": "tank-gauge",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-rail-departures",
+      "type": "widget",
+      "title": "Departures",
+      "description": "A split-flap departure board whose characters flip as times slip, platforms change and trains leave; tap a row to scroll its calling points along the bottom.",
+      "category": "rail",
+      "main": "departures",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-real-estate-mortgage-calc",
+      "type": "widget",
+      "title": "Mortgage",
+      "description": "Monthly payment for a listing split into principal, interest, tax and insurance; drag the down-payment slider or switch 15Y and 30Y and the hero rolls, the split bar reflows and PMI appears below 20%.",
+      "category": "real-estate",
+      "main": "mortgage-calc",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-restaurant-waitlist",
+      "type": "widget",
+      "title": "Waitlist",
+      "description": "The host stand's waitlist as a row of parties whose rings fill from quote toward their wait, the first already over; pick a party, text that their table is ready and they are seated as the next walk-in joins.",
+      "category": "restaurant",
+      "main": "waitlist",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-retail-footfall",
+      "type": "widget",
+      "title": "Footfall",
+      "description": "Hourly door counts as bars over last Monday's dashed line, with the current hour still filling live; scrub any hour to compare.",
+      "category": "retail",
+      "main": "footfall",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "recharts": "3.10.1"
+      }
+    },
+    {
+      "slug": "widget-saas-uptime",
+      "type": "widget",
+      "title": "Service Uptime",
+      "description": "Uptime and live latency with a 45-day status strip; hover any day for its detail, a beam circles the healthy service.",
+      "category": "saas",
+      "main": "uptime",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-sales-win-rate",
+      "type": "widget",
+      "title": "Win Rate",
+      "description": "The last 40 closed deals as a won-or-lost dot grid with the rate and its change against Q3; picking All, SMB or Ent recolours the dots in a diagonal wave.",
+      "category": "sales",
+      "main": "win-rate",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-security-door-board",
+      "type": "widget",
+      "title": "Door Status",
+      "description": "A door board with Locked, Unlocked, Held and Forced states; the forced door pulses until you tap and confirm a reset, the held timer counts up toward red, and badge reads land live with face cardholders.",
+      "category": "security",
+      "main": "door-board",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-smart-city-air-quality",
+      "type": "widget",
+      "title": "Air Quality",
+      "description": "AQI and PM2.5 over 24 hours against the WHO guideline, the trace drawing in and turning orange above the limit; scrub an hour and the AQI and category follow.",
+      "category": "smart-city",
+      "main": "air-quality",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-smart-home-thermostat",
+      "type": "widget",
+      "title": "Thermostat",
+      "description": "A thermostat dial whose ticks pulse between the room and the setpoint while it heats or cools; drag around the dial to set the target and tap the chip to switch Heat, Cool and Off.",
+      "category": "smart-home",
+      "main": "thermostat",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-tour-guest-next-trip",
+      "type": "widget",
+      "title": "Next Trip",
+      "description": "The storefront customer's next trip as split-flap day digits with its status chip and paid-of-total bar; tap to flip through upcoming trips.",
+      "category": "tour-guest",
+      "main": "next-trip",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-tour-ops-next-departure",
+      "type": "widget",
+      "title": "Next Departure",
+      "description": "Today's next departure with its guide inside a sold-over-capacity ring, its time turning into a live countdown; tap to page through the next three.",
+      "category": "tour-ops",
+      "main": "next-departure",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-tour-sales-revenue-month",
+      "type": "widget",
+      "title": "Revenue This Month",
+      "description": "Month-to-date revenue in dollars against last month over a 30-day area; scrub the crosshair to read any day's bookings and revenue while new bookings land live.",
+      "category": "tour-sales",
+      "main": "revenue-month",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0",
+        "recharts": "3.10.1"
+      }
+    },
+    {
+      "slug": "widget-travel-boarding-pass",
+      "type": "widget",
+      "title": "Boarding Pass",
+      "description": "A notched boarding pass with a live boarding countdown; tap to flip it in 3D to a large scannable barcode.",
+      "category": "travel",
+      "main": "boarding-pass",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-water-storage-tanks",
+      "type": "widget",
+      "title": "Service Reservoirs",
+      "description": "Three network service reservoirs with level, 24 h trend and fill or draw state; levels move live, and Ridge Reservoir's priority-2 Low flashes until you tap its row to acknowledge.",
+      "category": "water",
+      "main": "storage-tanks",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    },
+    {
+      "slug": "widget-weather-weather",
+      "type": "widget",
+      "title": "Weather",
+      "description": "Clouds drift over a living sky; hover an hour to preview its temperature and conditions up top.",
+      "category": "weather",
+      "main": "weather",
+      "poster": true,
+      "requires": [
+        "widget-kit"
+      ],
+      "dependencies": {
+        "@fluentui/react-icons": "2.0.341",
+        "motion": "12.43.0"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "slug": "wrenly",
+      "title": "Wrenly",
+      "description": "A warm, light AI operations SaaS landing page with a sunflower gold accent and contour line textures. The hero shows a live request flowing through a three step workflow into a result card, followed by a customer logo row, testimonial cards with stats, auto rotating product tabs with animated product windows, a wired row of toy block app tiles, department tabs of workflow cards, six pastel benefit cards with animated mini dashboards, an endless task marquee, industry cards and a gold closing band with floating tiles."
+    }
+  ]
+}
